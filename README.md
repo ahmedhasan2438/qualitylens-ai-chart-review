@@ -2,7 +2,7 @@
 
 An interactive product prototype of a provider-facing quality app with AI-assisted chart review. Provider groups submit a chart to close an open **KED** (Kidney Health Evaluation for Patients With Diabetes) or **EED** (Eye Exam for Patients With Diabetes) care gap. An AI reviewer pulls exact-quote evidence from the chart and checks it against the measure logic. A clinician then accepts or rejects the chart, which closes the gap or keeps it open for the measurement year.
 
-**Live demo:** [qualitylens-ai-chart-review.vercel.app](https://qualitylens-ai-chart-review.vercel.app/) · **Portfolio:** [ahmed-hasan-portfolio-theta.vercel.app](https://ahmed-hasan-portfolio-theta.vercel.app/)
+**Live demo:** [qualitylens-ai-chart-review.vercel.app](https://qualitylens-ai-chart-review.vercel.app/) · **Source:** [github.com/ahmedhasan2438/qualitylens-ai-chart-review](https://github.com/ahmedhasan2438/qualitylens-ai-chart-review) · **Portfolio:** [ahmed-hasan-portfolio-theta.vercel.app](https://ahmed-hasan-portfolio-theta.vercel.app/)
 
 > Illustrative prototype with synthetic data. Not affiliated with or representing any employer's product. HEDIS® logic is simplified for demonstration.
 
