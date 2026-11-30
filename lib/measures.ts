@@ -7,7 +7,12 @@ export interface MeasureInfo {
   eligibility: string;
   requirements: string[];
   notes: string[];
+  /** Public NCQA measure page. */
+  source: string;
 }
+
+const NCQA = "https://www.ncqa.org/report-cards/health-plans/state-of-health-care-quality-report";
+export const NCQA_MEASURES_URL = "https://www.ncqa.org/hedis/measures/";
 
 /** Simplified for demonstration. Not the full NCQA HEDIS specification. */
 export const MEASURES: Record<MeasureCode, MeasureInfo> = {
@@ -25,6 +30,7 @@ export const MEASURES: Record<MeasureCode, MeasureInfo> = {
       "A test that was only ordered, recommended, or discussed does not count.",
       "Both components are required to close the gap.",
     ],
+    source: `${NCQA}/measures-list/kidney-health-evaluation-for-patients-with-diabetes-ked/`,
   },
   EED: {
     code: "EED",
@@ -40,22 +46,25 @@ export const MEASURES: Record<MeasureCode, MeasureInfo> = {
       "A referral or scheduled appointment does not count.",
       "A general vision screening (e.g., Snellen acuity) is not a retinal exam.",
     ],
+    source: `${NCQA}/measures-list/eye-exam-for-patients-with-diabetes-eed/`,
   },
   CBP: {
     code: "CBP",
     name: "Controlling High Blood Pressure",
     short: "BP control",
     eligibility: "Members 18–85 with hypertension",
-    requirements: ["Most recent BP in the year is < 140/90"],
+    requirements: ["Most recent BP in the year is < 140/90 mm Hg"],
     notes: [],
+    source: `${NCQA}/controlling-high-blood-pressure-cbp/`,
   },
   BCS: {
     code: "BCS",
     name: "Breast Cancer Screening",
     short: "Mammogram",
-    eligibility: "Women 50–74",
-    requirements: ["Mammogram in the past 27 months"],
+    eligibility: "Members 40–74 recommended for routine screening",
+    requirements: ["Mammogram in the lookback period"],
     notes: [],
+    source: `${NCQA}/measures-list/breast-cancer-screening-bcs-e/`,
   },
   GSD: {
     code: "GSD",
@@ -63,7 +72,8 @@ export const MEASURES: Record<MeasureCode, MeasureInfo> = {
     short: "HbA1c / GMI",
     eligibility: "Members 18–75 with diabetes",
     requirements: ["Most recent glycemic status (HbA1c or GMI) < 8.0%"],
-    notes: [],
+    notes: ["NCQA also reports a > 9.0% (poor control) rate."],
+    source: `${NCQA}/measures-list/glycemic-status-assessment-for-patients-with-diabetes-gsd/`,
   },
   COL: {
     code: "COL",
@@ -72,5 +82,6 @@ export const MEASURES: Record<MeasureCode, MeasureInfo> = {
     eligibility: "Members 45–75",
     requirements: ["Colonoscopy, FIT, sDNA-FIT, CT colonography, or flex sig within lookback"],
     notes: [],
+    source: `${NCQA}/measures-list/colorectal-cancer-screening-col-e/`,
   },
 };

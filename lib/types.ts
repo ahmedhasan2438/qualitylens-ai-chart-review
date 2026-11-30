@@ -29,6 +29,8 @@ export interface Member {
 export interface CareGap {
   id: string;
   memberId: string;
+  /** Provider group (TIN) the member and gap are attributed to. */
+  providerGroupId: string;
   measure: MeasureCode;
   measurementYear: number;
   status: GapStatus;
@@ -115,4 +117,6 @@ export interface DemoUser {
   title: string;
   org: string;
   username: string;
+  /** Provider groups this user can see. Clinicians see every group. */
+  providerGroupIds: string[];
 }
