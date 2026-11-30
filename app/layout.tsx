@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
 import { AppHeader } from "@/components/qualitylens/app-header";
 import { Footer } from "@/components/qualitylens/footer";
 import { Providers } from "@/components/qualitylens/providers";
@@ -23,8 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <Providers>
-          <AppHeader />
-          <main className="flex flex-1 flex-col">{children}</main>
+          {/* cacheComponents is on: client hooks that read the URL must sit inside Suspense. */}
+          <Suspense fallback={<div className="h-14 border-b border-slate-200 dark:border-slate-800" />}>
+            <AppHeader />
+          </Suspense>
+          <main className="flex flex-1 flex-col">
+            <Suspense>{children}</Suspense>
+          </main>
           <Footer />
         </Providers>
       </body>
