@@ -1,5 +1,6 @@
 import { AIStatusBadge } from "@/components/qualitylens/ai-review-panel";
 import { ProcessFlow } from "@/components/qualitylens/process-flow";
+import { StartTourButton } from "@/components/qualitylens/tour";
 import { PromptTabs } from "@/components/qualitylens/prompt-tabs";
 import { LinkButton } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
@@ -213,10 +214,11 @@ export default function HowItWorksPage() {
       </section>
 
       <div className="flex flex-wrap justify-center gap-3 pb-4">
-        <LinkButton href="/login" size="lg">
-          Try the demo <ArrowRight className="size-4" aria-hidden />
+        <StartTourButton />
+        <LinkButton href="/login" size="lg" variant="outline">
+          Explore on your own <ArrowRight className="size-4" aria-hidden />
         </LinkButton>
-        <LinkButton href="/samples" size="lg" variant="outline">
+        <LinkButton href="/samples" size="lg" variant="ghost">
           Sample charts
         </LinkButton>
       </div>

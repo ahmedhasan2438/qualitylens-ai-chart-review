@@ -89,11 +89,15 @@ function Submission() {
         </div>
       </div>
 
-      <DecisionBanner decision={decision} />
+      <div data-tour="decision-banner">
+        <DecisionBanner decision={decision} />
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_420px]">
         <div className="space-y-6">
-          <ChartViewer text={sub.documentText} review={sub.aiReview} name={sub.documentName} />
+          <div data-tour="chart">
+            <ChartViewer text={sub.documentText} review={sub.aiReview} name={sub.documentName} />
+          </div>
           <Card>
             <CardHeader>
               <CardTitle>Audit trail</CardTitle>
@@ -113,7 +117,7 @@ function Submission() {
             </CardBody>
           </Card>
         </div>
-        <div className="space-y-6">
+        <div className="space-y-6" data-tour="ai-panel">
           <AIReviewPanel review={sub.aiReview} />
         </div>
       </div>

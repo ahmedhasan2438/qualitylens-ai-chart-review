@@ -95,7 +95,7 @@ function Member() {
               const info = MEASURES[g.measure];
               const sub = latestSubmission(g.id);
               return (
-                <li key={g.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
+                <li key={g.id} data-tour={`gap-${g.id}`} className="flex flex-wrap items-center gap-4 px-5 py-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold">{g.measure}</span>
@@ -127,7 +127,7 @@ function Member() {
                   </div>
                   <div className="shrink-0">
                     {g.manageable ? (
-                      <LinkButton href={`/members/${member.id}/gaps/${g.id}/manage`} size="sm">
+                      <LinkButton href={`/members/${member.id}/gaps/${g.id}/manage`} size="sm" data-tour={`manage-${g.id}`}>
                         Manage
                       </LinkButton>
                     ) : sub ? (

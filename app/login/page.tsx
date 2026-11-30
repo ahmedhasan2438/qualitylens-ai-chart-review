@@ -1,6 +1,7 @@
 "use client";
 
 import { HOME_FOR } from "@/components/qualitylens/app-header";
+import { StartTourButton } from "@/components/qualitylens/tour";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { DEMO_USERS } from "@/lib/seed";
@@ -59,6 +60,10 @@ export default function LoginPage() {
           Pick a demo persona. You can switch between them at any time from the header to follow a chart from submission
           to clinician decision.
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg bg-teal-50 px-4 py-3 text-sm text-teal-900 dark:bg-teal-950 dark:text-teal-200">
+          <span className="flex-1">First time here? A guided tour walks you through one chart from submission to closed gap.</span>
+          <StartTourButton size="sm">Start guided demo</StartTourButton>
+        </div>
         <h2 id="personas-heading" className="sr-only">
           Demo personas
         </h2>
@@ -68,6 +73,7 @@ export default function LoginPage() {
             return (
               <button
                 key={role}
+                data-tour={`persona-${role}`}
                 onClick={() => go(role)}
                 className="group flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-teal-600 hover:shadow dark:border-slate-800 dark:bg-slate-900"
               >

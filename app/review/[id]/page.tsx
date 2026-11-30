@@ -148,7 +148,7 @@ function Review() {
         <div className="space-y-6">
           {/* Decision */}
           {done ? (
-            <Card className={done.decision === "Accepted" ? "border-emerald-300 dark:border-emerald-800" : "border-red-300 dark:border-red-800"}>
+            <Card data-tour="decision-done" className={done.decision === "Accepted" ? "border-emerald-300 dark:border-emerald-800" : "border-red-300 dark:border-red-800"}>
               <CardBody className="space-y-3">
                 <p className="flex items-center gap-2 font-semibold">
                   {done.decision === "Accepted" ? (
@@ -183,7 +183,7 @@ function Review() {
               </CardBody>
             </Card>
           ) : (
-            <Card className="border-teal-300 dark:border-teal-800">
+            <Card data-tour="decision-card" className="border-teal-300 dark:border-teal-800">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <ShieldCheck className="size-4 text-teal-700" aria-hidden /> Your decision

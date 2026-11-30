@@ -136,7 +136,11 @@ function Row({ s }: { s: ChartSubmission }) {
   return (
     <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
       <td className="px-5 py-3">
-        <Link href={`/review/${s.id}`} className="font-medium hover:text-teal-700 hover:underline">
+        <Link
+          href={`/review/${s.id}`}
+          data-tour={d ? undefined : `queue-${s.gapId}`}
+          className="font-medium hover:text-teal-700 hover:underline"
+        >
           {fullName(m)}
         </Link>
         <div className="text-xs text-slate-500">{m.memberId}</div>

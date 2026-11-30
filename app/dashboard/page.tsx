@@ -62,7 +62,7 @@ function Dashboard() {
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8">
       {/* Provider group context */}
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div data-tour="group-header">
           <p className="text-sm text-slate-500 dark:text-slate-400">Quality Dashboard · Measurement year {MEASUREMENT_YEAR}</p>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-semibold tracking-tight">
             <Building2 className="size-6 text-teal-700 dark:text-teal-400" aria-hidden />
@@ -96,7 +96,7 @@ function Dashboard() {
       </div>
 
       {/* KPI tiles */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-tour="kpis">
         <Kpi label="Open care gaps" value={stats.open} hint={`of ${stats.total} measure gaps`} />
         <Kpi label="Overall compliance" value={`${Math.round(stats.complianceRate * 100)}%`} hint={`${stats.compliant} compliant`} />
         <Kpi label="Pending clinician review" value={stats.pending} hint="Charts submitted" />
@@ -105,7 +105,7 @@ function Dashboard() {
 
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         {/* Measure performance for this provider group */}
-        <Card className="self-start">
+        <Card className="self-start" data-tour="measures">
           <CardHeader>
             <CardTitle>Measures for {group.name}</CardTitle>
           </CardHeader>
@@ -205,7 +205,7 @@ function Dashboard() {
                 {rows.map(({ member: m, gaps }) => (
                   <tr key={m.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-5 py-3">
-                      <Link href={`/members/${m.id}`} className="font-medium text-slate-900 hover:text-teal-700 hover:underline dark:text-slate-100">
+                      <Link href={`/members/${m.id}`} data-tour={`member-link-${m.id}`} className="font-medium text-slate-900 hover:text-teal-700 hover:underline dark:text-slate-100">
                         {fullName(m)}
                       </Link>
                       <div className="text-xs text-slate-500">{m.memberId}</div>

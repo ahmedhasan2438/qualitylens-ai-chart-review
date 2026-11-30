@@ -144,7 +144,7 @@ function ManageGap() {
 
       <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
         {/* What the measure needs */}
-        <Card className="self-start">
+        <Card className="self-start" data-tour="requirements">
           <CardHeader>
             <CardTitle>What closes this gap</CardTitle>
           </CardHeader>
@@ -199,6 +199,7 @@ function ManageGap() {
                 <button
                   type="button"
                   key={s.id}
+                  data-tour={`sample-${s.id}`}
                   onClick={() => pickSample(s)}
                   aria-pressed={sampleId === s.id}
                   className={cn(
@@ -269,7 +270,7 @@ function ManageGap() {
           </Card>
 
           {/* Attest + submit */}
-          <Card>
+          <Card data-tour="submit-card">
             <CardBody className="space-y-4">
               <label className="flex items-start gap-3 text-sm">
                 <input type="checkbox" checked={attested} onChange={(e) => setAttested(e.target.checked)} className="mt-0.5 size-4 accent-teal-700" />
