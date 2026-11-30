@@ -79,8 +79,13 @@ function Submission() {
             Service date {formatDate(sub.serviceDate)}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-3 text-sm">
           Gap status: <GapStatusBadge gap={gap} />
+          {!isProvider && !decision && (
+            <LinkButton href={`/review/${sub.id}`} size="sm">
+              Review this chart
+            </LinkButton>
+          )}
         </div>
       </div>
 

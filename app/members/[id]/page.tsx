@@ -102,6 +102,15 @@ function Member() {
                       <GapStatusBadge gap={g} />
                     </div>
                     <p className="mt-0.5 text-sm text-slate-700 dark:text-slate-300">{info.name}</p>
+                    {g.status === "Open" && sub?.clinicianDecision?.decision === "Rejected" && (
+                      <p className="mt-1 text-xs text-red-700 dark:text-red-400">
+                        Last chart rejected by {sub.clinicianDecision.reviewer}: {sub.clinicianDecision.reasonCode}
+                        {sub.clinicianDecision.comment && `: ${sub.clinicianDecision.comment.replace(/[.!?]+$/, "")}`}.{" "}
+                        <Link href={`/submissions/${sub.id}`} className="underline">
+                          View
+                        </Link>
+                      </p>
+                    )}
                     <p className="mt-0.5 text-xs text-slate-500">
                       {g.status === "Open" ? `Due ${formatDate(g.dueDate)}` : `Updated ${formatDate(g.lastUpdated)}`} ·
                       Source: {g.source} ·{" "}

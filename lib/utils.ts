@@ -32,3 +32,14 @@ export function daysLeftInGapYear(onIso: string = DEMO_TODAY) {
 export function uid(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-4)}`;
 }
+
+/** "Now" on the demo clock: DEMO_TODAY's date with the real time of day, so ages and SLAs stay stable. */
+export function demoNowIso() {
+  const t = new Date().toISOString().slice(10);
+  return `${DEMO_TODAY}${t}`;
+}
+
+/** Whole days between an ISO timestamp and demo now. */
+export function ageInDays(iso: string) {
+  return Math.max(0, Math.floor((new Date(demoNowIso()).getTime() - new Date(iso).getTime()) / 86_400_000));
+}

@@ -2,7 +2,8 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { DEMO_USERS, SEED_GAPS, fullName, memberById } from "./seed";
+import { DEMO_USERS } from "./seed";
+import { seedState } from "./seed-submissions";
 import type {
   AIReview,
   AuditEvent,
@@ -12,7 +13,7 @@ import type {
   RejectReason,
   Role,
 } from "./types";
-import { uid } from "./utils";
+import { demoNowIso, uid } from "./utils";
 
 interface SubmitInput {
   gapId: string;
@@ -46,30 +47,11 @@ interface DemoState {
   resetDemo: () => void;
 }
 
-const now = () => new Date().toISOString();
-
-function seedAudit(): AuditEvent[] {
-  return SEED_GAPS.map((g) => {
-    const m = memberById(g.memberId)!;
-    return {
-      id: `a-seed-${g.id}`,
-      gapId: g.id,
-      at: `${g.lastUpdated}T08:00:00.000Z`,
-      actor: g.source === "Analytics engine" ? "Analytics engine" : `${g.source} integration`,
-      action: g.compliance === "Compliant" ? "Gap closed" : "Gap opened",
-      detail:
-        g.compliance === "Compliant"
-          ? `${g.measure} satisfied for ${fullName(m)} from ${g.source.toLowerCase()} data.`
-          : `${g.measure} gap generated for ${fullName(m)}: no qualifying evidence in warehouse data.`,
-    };
-  });
-}
+const now = () => demoNowIso();
 
 const initial = () => ({
   user: null,
-  gaps: SEED_GAPS.map((g) => ({ ...g })),
-  submissions: [] as ChartSubmission[],
-  audit: seedAudit(),
+  ...seedState(),
   liveAI: false,
 });
 
@@ -178,7 +160,7 @@ export const useDemo = create<DemoState>()(
       resetDemo: () => set({ ...initial(), user: get().user }),
     }),
     {
-      name: "qualitylens-demo-v3",
+      name: "qualitylens-demo-v4",
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
     },
