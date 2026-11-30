@@ -28,7 +28,7 @@ export function reviewableMeasure(m: MeasureCode): m is "KED" | "EED" {
  */
 export function simulatedReview(measure: MeasureCode, chart: string, year = MEASUREMENT_YEAR): AIReview {
   if (!reviewableMeasure(measure)) throw new Error(`AI review is not configured for ${measure}`);
-  const started = Date.now();
+  const started = performance.now();
   const r: RuleResult = measure === "KED" ? evaluateKED(chart, year) : evaluateEED(chart, year);
 
   const failed = r.ruleChecks.filter((c) => !c.passed).length;
@@ -53,7 +53,7 @@ export function simulatedReview(measure: MeasureCode, chart: string, year = MEAS
     engine: "simulated",
     modelVersion: SIMULATED_MODEL,
     promptVersion: PROMPT_VERSIONS[measure],
-    latencyMs: Date.now() - started,
+    latencyMs: Math.round(performance.now() - started),
     examDate: r.examDate,
   };
 }

@@ -23,7 +23,7 @@ Match the portfolio site, which is Next.js on Vercel.
 - Next.js (App Router) + TypeScript (strict)
 - Tailwind CSS + shadcn/ui components, lucide-react icons
 - Zustand with `persist` (localStorage) for demo state, so the workflow survives page reloads. Add a "Reset demo" button that restores seed data.
-- Diagrams: React Flow (`@xyflow/react`), or hand-built SVG, for the process-flow page
+- Diagrams: hand-built HTML + SVG (`components/qualitylens/process-flow.tsx`); stage content lives in `lib/process-flow.ts`
 - Optional LLM: Anthropic SDK (`@anthropic-ai/sdk`) in a server route handler. Default model `claude-sonnet-5-5`.
 - Tests: Vitest for the rules engine. Playwright for one happy-path E2E.
 - Deploy: Vercel, as its own project. The portfolio's AI Chart Review card links to it.

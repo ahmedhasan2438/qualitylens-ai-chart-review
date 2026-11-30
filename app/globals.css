@@ -21,3 +21,19 @@ body {
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-teal-600;
 }
+
+/* Process-flow diagram: marching dashes on the active edge. */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.flow-active {
+  stroke-dasharray: 6 4;
+  animation: flow-dash 0.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-active {
+    animation: none;
+  }
+}

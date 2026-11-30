@@ -68,7 +68,7 @@ export function AppHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           {hydrated && user ? (
             <>
               <label className="sr-only" htmlFor="role-switcher">
@@ -78,7 +78,7 @@ export function AppHeader() {
                 id="role-switcher"
                 value={user.role}
                 onChange={(e) => switchRole(e.target.value as Role)}
-                className="h-9 rounded-md border border-slate-300 bg-white px-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                className="h-9 w-32 rounded-md border border-slate-300 bg-white px-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900"
               >
                 <option value="provider">
                   {DEMO_USERS.provider.name}: Provider
@@ -93,7 +93,7 @@ export function AppHeader() {
                 }}
                 aria-label="Reset demo data"
                 title="Reset demo data"
-                className="rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="hidden rounded-md p-2 sm:inline-flex text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 <RotateCcw className="size-4" />
               </button>
@@ -120,6 +120,20 @@ export function AppHeader() {
           <ThemeToggle />
         </div>
       </div>
+      <nav aria-label="Main (mobile)" className="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-1.5 md:hidden dark:border-slate-800">
+        {nav.map((n) => (
+          <Link
+            key={n.href}
+            href={n.href}
+            className={cn(
+              "shrink-0 rounded-md px-2.5 py-1 text-xs text-slate-600 dark:text-slate-300",
+              pathname.startsWith(n.href) && "bg-slate-100 font-medium text-slate-900 dark:bg-slate-800 dark:text-white",
+            )}
+          >
+            {n.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

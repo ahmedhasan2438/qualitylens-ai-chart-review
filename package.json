@@ -13,7 +13,6 @@
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\""
   },
   "dependencies": {
-    "@xyflow/react": "^13.0.3",
     "clsx": "^2.1.1",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
