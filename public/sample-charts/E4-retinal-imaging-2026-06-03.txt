@@ -1,0 +1,15 @@
+BRIGHTSIGHT OPTOMETRY: RETINAL IMAGING REPORT
+910 Elm Avenue, Springfield · Diabetic Eye Screening Program
+Patient: Michael Ross    DOB: 07/09/1975    MRN: QL100856
+Exam date: 06/03/2026
+Reading provider: Marcus Hale, OD
+Modality: Non-mydriatic fundus photography, 45-degree, both eyes
+
+Retinal photographs obtained and reviewed.
+Image quality: Adequate OU.
+Impression: No diabetic retinopathy.
+Addendum: Images captured on 06/03/2025; report finalized 06/03/2026.
+
+Electronically signed by Marcus Hale, OD on 06/03/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

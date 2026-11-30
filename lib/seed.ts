@@ -52,7 +52,7 @@ export const SEED_GAPS: CareGap[] = [
   gap("m-john", "KED", NC), gap("m-john", "EED", C, "2026-06-12"), gap("m-john", "CBP", NC), gap("m-john", "COL", C, "2026-02-20"),
   gap("m-jane", "EED", NC), gap("m-jane", "KED", C, "2026-04-03"), gap("m-jane", "GSD", NC), gap("m-jane", "BCS", C, "2026-05-15"),
   gap("m-robert", "KED", NC), gap("m-robert", "EED", NC), gap("m-robert", "CBP", C, "2026-09-09"),
-  gap("m-maria", "KED", C, "2026-07-21"), gap("m-maria", "EED", NC), gap("m-maria", "BCS", NC), gap("m-maria", "GSD", C, "2026-08-02"),
+  gap("m-maria", "KED", NC), gap("m-maria", "EED", NC), gap("m-maria", "BCS", NC), gap("m-maria", "GSD", C, "2026-08-02"),
   gap("m-patricia", "KED", NC), gap("m-patricia", "EED", NC), gap("m-patricia", "BCS", C, "2026-04-09"), gap("m-patricia", "CBP", C, "2026-07-30"),
   gap("m-michael", "KED", C, "2026-05-19"), gap("m-michael", "EED", NC), gap("m-michael", "GSD", NC), gap("m-michael", "COL", NC),
   gap("m-aisha", "KED", NC), gap("m-aisha", "EED", C, "2026-03-30"), gap("m-aisha", "BCS", C, "2026-01-18"), gap("m-aisha", "CBP", NC),

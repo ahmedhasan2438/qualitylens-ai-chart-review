@@ -4,7 +4,9 @@ import { AIStatusBadge } from "@/components/qualitylens/ai-review-panel";
 import { RoleGuard } from "@/components/qualitylens/role-guard";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
+import { documentDate, readLines } from "@/lib/ai/extract";
 import { REVIEW_STAGES, simulatedReview } from "@/lib/ai/review";
+import { pdfFileToText } from "@/lib/pdf-text";
 import { MEASURES } from "@/lib/measures";
 import { SAMPLE_CHARTS, fillSample, type SampleChart } from "@/lib/sample-charts";
 import { canSeeMember } from "@/lib/selectors";
@@ -42,6 +44,7 @@ function ManageGap() {
   const [attested, setAttested] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const [stage, setStage] = useState(-1);
+  const [reading, setReading] = useState(false);
 
   if (!member || !gap || gap.memberId !== member.id || !canSeeMember(user, member)) {
     return <NotAvailable memberId={id} message="This care gap was not found for a member you have access to." />;
@@ -61,12 +64,14 @@ function ManageGap() {
 
   const info = MEASURES[gap.measure];
   const group = groupById(member.providerGroupId)!;
-  const samples = SAMPLE_CHARTS.filter((s) => s.measure === gap.measure);
+  const samples = SAMPLE_CHARTS.filter((s) => s.measure === gap.measure).sort(
+    (a, b) => Number(b.suggestedMemberId === member.id) - Number(a.suggestedMemberId === member.id),
+  );
   const dob = formatDate(member.dob);
 
   const pickSample = (s: SampleChart) => {
     setSampleId(s.id);
-    setDocumentText(fillSample(s, fullName(member), dob));
+    setDocumentText(fillSample(s, fullName(member), dob, member.memberId));
     setDocumentName(s.documentName);
     setServiceDate(s.serviceDate);
     setErrors([]);
@@ -74,14 +79,24 @@ function ManageGap() {
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;
-    setSampleId(undefined);
+    setErrors([]);
     setDocumentName(file.name);
-    if (/\.(txt|md)$/i.test(file.name) || file.type.startsWith("text/")) {
-      setDocumentText(await file.text());
-    } else {
-      setDocumentText("");
-      setErrors([`${file.name} attached. This demo can't read PDF or image text, so paste the chart text below as well.`]);
+    setSampleId(SAMPLE_CHARTS.find((s) => file.name.startsWith(`${s.id}-`))?.id);
+    let text = "";
+    try {
+      setReading(true);
+      if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") text = await pdfFileToText(file);
+      else if (/\.(txt|md)$/i.test(file.name) || file.type.startsWith("text/")) text = await file.text();
+      else throw new Error("unsupported");
+    } catch {
+      setErrors([`Couldn't read text from ${file.name}. Upload a text-based PDF or .txt file, or paste the chart text.`]);
+    } finally {
+      setReading(false);
     }
+    setDocumentText(text);
+    // Pre-fill the date of service from the document when we can find it.
+    const found = text && documentDate(readLines(text));
+    if (found) setServiceDate(found);
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -172,7 +187,11 @@ function ManageGap() {
             <CardHeader>
               <CardTitle>1. Choose a chart</CardTitle>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Pick a sample chart to see how the AI handles each case, or add your own below.
+                Pick a sample chart to see how the AI handles each case, or upload one of the{" "}
+                <Link href="/samples" target="_blank" className="text-teal-700 underline-offset-2 hover:underline">
+                  downloadable sample PDFs
+                </Link>{" "}
+                below.
               </p>
             </CardHeader>
             <CardBody className="grid gap-3 sm:grid-cols-2">
@@ -194,6 +213,11 @@ function ManageGap() {
                       <FileText className="size-4 text-slate-500" aria-hidden />
                       {s.id} · {s.title}
                     </span>
+                    {s.suggestedMemberId === member.id && (
+                      <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-teal-800 dark:bg-teal-900 dark:text-teal-200">
+                        Written for {member.firstName}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{s.scenario}</p>
                   <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
@@ -213,7 +237,8 @@ function ManageGap() {
               <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 px-4 py-5 text-sm text-slate-600 hover:border-teal-600 dark:border-slate-700 dark:text-slate-400">
                 <Upload className="size-4" aria-hidden />
                 <span>
-                  Upload a file <span className="text-slate-400">(.txt reads in full; PDFs attach by name only)</span>
+                  {reading ? "Reading document…" : "Upload a chart"}{" "}
+                  <span className="text-slate-400">(text-based PDF or .txt)</span>
                 </span>
                 <input type="file" accept=".txt,.md,.pdf,text/plain,application/pdf" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
               </label>

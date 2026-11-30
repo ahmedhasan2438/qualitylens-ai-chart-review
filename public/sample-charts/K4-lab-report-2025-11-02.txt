@@ -1,0 +1,18 @@
+ABC HEALTH CARE: LABORATORY RESULTS
+125 Main Street, Springfield · Clinical Laboratory
+Patient: Maria Gonzalez    DOB: 06/19/1967    MRN: QL100588
+Collected: 11/02/2025    Reported: 11/03/2025
+Ordering provider: Alan Brooks, MD
+Specimen: Serum and random urine
+
+KIDNEY HEALTH PANEL
+- Creatinine 1.10 mg/dL
+- eGFR 68 mL/min/1.73m2 (CKD-EPI 2021)
+- Urine albumin/creatinine ratio 24 mg/g
+
+Results reviewed with patient by phone on 11/09/2025.
+Records note: copy of this report faxed to the office on 02/10/2026.
+
+Electronically signed by Alan Brooks, MD on 11/03/2025
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

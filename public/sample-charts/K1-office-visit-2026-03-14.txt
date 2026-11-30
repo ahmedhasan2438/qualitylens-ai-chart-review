@@ -1,0 +1,30 @@
+ABC HEALTH CARE: OFFICE VISIT NOTE
+125 Main Street, Springfield · Internal Medicine
+Patient: John Doe    DOB: 04/12/1961    MRN: QL100231
+Date of service: 03/14/2026
+Provider: Maya Patel, MD
+Visit type: Diabetes follow-up (established patient)
+
+SUBJECTIVE
+Here for 6-month diabetes follow-up. Taking metformin as prescribed.
+No polyuria, polydipsia, or hypoglycemic episodes. Denies edema or foamy urine.
+
+OBJECTIVE
+Vitals: BP 128/78, HR 72, Wt 196 lb, BMI 29.1
+Exam: Alert, no acute distress. Monofilament sensation intact bilaterally.
+
+LABS RESULTED 03/14/2026
+- HbA1c 7.1%
+- eGFR 72 mL/min/1.73m2 (CKD-EPI 2021)
+- Urine albumin/creatinine ratio (uACR) 18 mg/g, within normal limits
+- LDL cholesterol 94 mg/dL
+
+ASSESSMENT / PLAN
+1. Type 2 diabetes mellitus without complications (E11.9): continue metformin.
+2. Kidney function stable, no albuminuria. Repeat kidney health evaluation in 12 months.
+3. Hypertension (I10): controlled on lisinopril 10 mg daily.
+Follow up in 6 months.
+
+Electronically signed by Maya Patel, MD on 03/14/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

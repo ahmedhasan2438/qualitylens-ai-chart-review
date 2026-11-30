@@ -1,0 +1,24 @@
+ABC HEALTH CARE: LABORATORY RESULTS
+125 Main Street, Springfield · Clinical Laboratory
+Patient: Robert Chen    DOB: 01/27/1955    MRN: QL100417
+Collected: 05/02/2026    Reported: 05/03/2026
+Ordering provider: Alan Brooks, MD
+Specimen: Serum
+
+BASIC METABOLIC PANEL
+- Sodium 139 mmol/L
+- Potassium 4.3 mmol/L
+- BUN 16 mg/dL
+- Creatinine 1.02 mg/dL
+- eGFR 81 mL/min/1.73m2 (CKD-EPI 2021)
+- Glucose 142 mg/dL (H)
+
+HEMOGLOBIN A1C
+- HbA1c 7.6%
+
+Provider comment: Renal function normal. Continue current regimen.
+Urine studies: none received for this encounter.
+
+Electronically signed by Alan Brooks, MD on 05/03/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

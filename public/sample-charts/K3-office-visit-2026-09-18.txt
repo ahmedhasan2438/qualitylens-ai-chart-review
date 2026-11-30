@@ -1,0 +1,24 @@
+ABC HEALTH CARE: OFFICE VISIT NOTE
+125 Main Street, Springfield · Internal Medicine
+Patient: Patricia Hall    DOB: 02/14/1963    MRN: QL100702
+Date of service: 09/18/2026
+Provider: Maya Patel, MD
+Visit type: Chronic care visit
+
+SUBJECTIVE
+Here for diabetes and blood pressure check. Reports good medication adherence.
+Has not had blood work this year because of her work schedule.
+
+OBJECTIVE
+Vitals: BP 132/80, HR 76, Wt 171 lb
+Exam: Unremarkable.
+
+ASSESSMENT / PLAN
+1. Type 2 diabetes mellitus (E11.9): continue metformin and glipizide.
+2. Discussed patient's kidney health and the importance of annual screening.
+3. Recommended urine testing and kidney function labs at next lab draw.
+Patient agreeable. Will follow up on results at next visit.
+
+Electronically signed by Maya Patel, MD on 09/18/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

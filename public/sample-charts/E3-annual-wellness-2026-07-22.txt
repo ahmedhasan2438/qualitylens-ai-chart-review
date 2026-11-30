@@ -1,0 +1,19 @@
+ABC HEALTH CARE: ANNUAL WELLNESS VISIT
+125 Main Street, Springfield · Internal Medicine
+Patient: Maria Gonzalez    DOB: 06/19/1967    MRN: QL100588
+Date of service: 07/22/2026
+Provider: Alan Brooks, MD
+
+HEALTH MAINTENANCE REVIEW
+- Vision screening performed in office: Snellen 20/25 OD, 20/25 OS.
+- Hearing screen: whisper test normal bilaterally.
+- Depression screening (PHQ-2): score 0.
+- Patient wears reading glasses. No eye complaints.
+
+ASSESSMENT / PLAN
+1. Type 2 diabetes mellitus (E11.9): well controlled on current therapy.
+2. Preventive care up to date except as noted.
+
+Electronically signed by Alan Brooks, MD on 07/22/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

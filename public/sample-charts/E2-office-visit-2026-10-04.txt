@@ -1,0 +1,24 @@
+ABC HEALTH CARE: OFFICE VISIT NOTE
+125 Main Street, Springfield · Internal Medicine
+Patient: Jane Doe    DOB: 09/03/1958    MRN: QL100232
+Date of service: 10/04/2026
+Provider: Maya Patel, MD
+Visit type: Diabetes follow-up
+
+SUBJECTIVE
+Patient reports no vision changes, floaters, or blurred vision.
+Last diabetic eye exam was more than two years ago per patient.
+
+OBJECTIVE
+Vitals: BP 124/76, HR 70, Wt 158 lb
+HbA1c today (point of care): 7.4%
+
+ASSESSMENT / PLAN
+1. Type 2 diabetes mellitus (E11.9): continue current therapy.
+2. Diabetic eye care: referred to ophthalmology for diabetic eye exam.
+Appointment scheduled with Clearview Ophthalmology for 01/12/2027.
+3. Hyperlipidemia: continue atorvastatin 20 mg.
+
+Electronically signed by Maya Patel, MD on 10/04/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

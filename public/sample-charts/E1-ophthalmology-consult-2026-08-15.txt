@@ -1,0 +1,21 @@
+CLEARVIEW OPHTHALMOLOGY: CONSULT NOTE
+48 Lake Road, Springfield · Retina and General Ophthalmology
+Patient: Robert Chen    DOB: 01/27/1955    MRN: QL100417
+Date of service: 08/15/2026
+Examining provider: Lena Ortiz, MD (Ophthalmology)
+Referring provider: Alan Brooks, MD (ABC Health Care)
+
+Reason for visit: Diabetic retinal evaluation.
+History: Type 2 diabetes for 12 years. No vision complaints.
+
+Visual acuity (cc): OD 20/20, OS 20/25
+IOP: OD 15 mmHg, OS 16 mmHg
+Dilated retinal examination completed, both eyes (tropicamide 1%).
+Findings: No evidence of diabetic retinopathy OU. Macula flat, no edema.
+
+Impression: Type 2 diabetes without retinopathy (E11.9).
+Plan: Repeat diabetic eye exam in 12 months. Report sent to PCP.
+
+Electronically signed by Lena Ortiz, MD on 08/15/2026
+
+SYNTHETIC SAMPLE: fictional patient and clinic created for the QualityLens demo. Not a real medical record.

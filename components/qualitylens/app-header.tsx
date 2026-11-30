@@ -10,9 +10,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV: Record<Role | "public", { href: string; label: string }[]> = {
-  public: [{ href: "/how-it-works", label: "How it works" }],
+  public: [
+    { href: "/samples", label: "Sample charts" },
+    { href: "/how-it-works", label: "How it works" },
+  ],
   provider: [
     { href: "/dashboard", label: "Quality Dashboard" },
+    { href: "/samples", label: "Sample charts" },
     { href: "/how-it-works", label: "How it works" },
   ],
   clinician: [

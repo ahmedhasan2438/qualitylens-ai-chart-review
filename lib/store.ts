@@ -178,7 +178,7 @@ export const useDemo = create<DemoState>()(
       resetDemo: () => set({ ...initial(), user: get().user }),
     }),
     {
-      name: "qualitylens-demo-v2",
+      name: "qualitylens-demo-v3",
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
     },

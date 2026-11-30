@@ -89,7 +89,9 @@ AuditEvent { id, gapId, at, actor, action, detail }
 
 ## Sample charts (`lib/sample-charts.ts`) — the core test scenarios
 
-Each is a short, realistic clinical note. The Manage screen has a "Use sample chart" picker so visitors don't need to type anything.
+Each is a realistic, synthetic clinical note written for a specific ABC Health Care member with an open gap (`suggestedMemberId`). The Manage screen has a sample picker so visitors don't need to type anything.
+
+**Downloadable files:** `npm run samples` (`scripts/generate-sample-charts.ts`) renders each chart to `public/sample-charts/<ID>-<document>.pdf` and `.txt`, with a "SYNTHETIC SAMPLE" footer. They're listed on the public `/samples` page. Uploaded PDFs are read in the browser with pdf.js (`lib/pdf-text.ts`). The worker in `public/pdf.worker.min.mjs` is copied from `node_modules` by `postinstall`. `lib/sample-charts.test.ts` round-trips every PDF through text extraction and the AI review. **Re-run `npm run samples` after editing any chart text.** Keep each line under one PDF line wide, because the generator refuses to wrap.
 
 | # | Measure | Scenario | Expected AI result |
 |---|---|---|---|
