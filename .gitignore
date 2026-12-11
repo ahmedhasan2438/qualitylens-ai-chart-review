@@ -48,3 +48,6 @@ tsconfig.tsbuildinfo
 .taste-skill/consistency/
 .taste-skill/*.log
 public/site/.taste-skill/
+.taste-skill/gate/
+.taste-skill/gate.json
+.taste-skill/build.done.json
