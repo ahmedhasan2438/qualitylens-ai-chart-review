@@ -103,7 +103,7 @@ function Dashboard() {
         <Kpi label="Closed via chart review" value={stats.closedByChartReview} hint={`this measurement year`} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr] [&>*]:min-w-0">
         {/* Measure performance for this provider group */}
         <Card className="self-start" data-tour="measures">
           <CardHeader>

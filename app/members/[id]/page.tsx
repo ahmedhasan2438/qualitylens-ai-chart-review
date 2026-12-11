@@ -85,7 +85,7 @@ function Member() {
         </CardBody>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_340px] [&>*]:min-w-0">
         <Card>
           <CardHeader>
             <CardTitle>Care gaps · Measurement year {MEASUREMENT_YEAR}</CardTitle>

@@ -55,6 +55,8 @@
 /* page CSS: inside visuals only */
 .hero__media > .stage { position: absolute; inset: 0; }
 #cases .panel { --p-h: 300px; }
+@media (min-width: 640px) and (max-width: 1023px) { #cases .panel { --p-h: 440px; } #flow .frame { aspect-ratio: auto; height: 560px; } #flow .frame > .dg { height: 100%; } }
+@media (min-width: 800px) and (max-width: 1023px) { #cases .panel { --p-h: 580px; } #flow .frame { height: 720px; } }
 @media (min-width: 1024px) { #flow .frame { height: calc(100svh - var(--padt) - var(--padb)); } #flow .frame > .dg { height: 100%; } }
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
@@ -76,6 +78,9 @@
   .app > .app__pane + .app__pane { border-top: 0; }
   #cases .panel { --p-h: 120px; }
   #cases .card:has(.dg) .panel { --p-h: 216px; }
+  #flow .frame { aspect-ratio: 16 / 10; }
+  .hero__media .ly-float { display: none; }
+  #flow .frame > .dg { height: 100%; }
 }
 </style>
 </head>
@@ -150,7 +155,10 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
     <div class="wrap">
       <div class="grid grid--top">
         <h2 id="review-h" class="span-5">Every submitted chart, with its evidence marked</h2>
-        <p class="span-6 start-7">The clinician's queue lists each chart with the AI's result and confidence. Open one to read the exact lines the AI used and the rule each one passed or failed. <a class="link" href="/login">Sign in as the clinician</a></p>
+        <div class="span-6 start-7 stack-4">
+          <p>The clinician's queue lists each chart with the AI's result and confidence. Open one to read the exact lines the AI used and the rule each one passed or failed.</p>
+          <p><a class="link" href="/login">Clinician sign-in</a></p>
+        </div>
       </div>
       <div class="ui app fill" role="img" aria-label="The review queue with ten charts beside Linda Nguyen's eye exam chart, where the AI marked a vision screening as not a retinal exam" data-ui-pause-host>
         <div class="app__pane app__pane--list">
@@ -228,7 +236,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
             <h3>Marks a referral chart as Not Met</h3>
             <p>Jane Doe's note books an ophthalmology visit for January. The AI marks the referral line and returns Not Met.</p>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax: 32px; --ay: 40px; --ay-sm: 24px">
+              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max: 440px; --ax: 24px; --ay: 40px; --ay-sm: 24px">
                 <div class="ui ui-doc" data-ui="doc">
                   <article class="ui-doc__page">
                     <div class="ui-doc__label">Office visit, 10/04/2026</div>
@@ -275,12 +283,12 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
           <h3>Sends unsure charts to a clinician</h3>
           <p>Anything under 70% confidence, or with conflicting dates, lands in the queue as Needs Human Review.</p>
           <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: 32px; --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: 24px; --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">LN</span><span class="ui-note__text"><span class="ui-note__title">Linda Nguyen needs review<time>now</time></span><span class="ui-note__body">Vision screening only, 55% confidence</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">GM</span><span class="ui-note__text"><span class="ui-note__title">George Miller needs review<time>1d</time></span><span class="ui-note__body">Testing only recommended, 62%</span></span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">MR</span><span class="ui-note__text"><span class="ui-note__title">Michael Ross needs review<time>6d</time></span><span class="ui-note__body">Image dates conflict, 58%</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">LN</span><span class="ui-note__text"><span class="ui-note__title">Linda Nguyen<time>now</time></span><span class="ui-note__body">EED needs review, 55%</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">GM</span><span class="ui-note__text"><span class="ui-note__title">George Miller<time>1d</time></span><span class="ui-note__body">KED needs review, 62%</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">MR</span><span class="ui-note__text"><span class="ui-note__title">Michael Ross<time>6d</time></span><span class="ui-note__body">EED needs review, 58%</span></span></li>
                 </ul>
               </div>
             </div></div>
@@ -307,9 +315,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
       <div class="grid">
         <div class="span-5 stack-5">
           <h2 id="flow-h">How QualityLens flags a care gap</h2>
-          <p class="t-lead">The analytics engine finds members eligible for a measure, removes any with an approved exclusion, then looks for qualifying evidence in claims, pharmacy, lab and EHR data.</p>
-          <p>Eligible, not excluded and no qualifying evidence means an open gap. Providers close it with the chart the data never captured.</p>
-          <a class="link" href="/how-it-works">See the 9-step process flow</a>
+          <p class="t-lead">The analytics engine finds members eligible for a measure, removes exclusions, then looks for qualifying evidence in claims, pharmacy, lab and EHR data. No evidence means an open gap.</p>
         </div>
         <div class="frame frame--split span-6 start-7" style="background: var(--g-alt)">
           <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Enrollment, claims, pharmacy, lab and EHR data feed the HEDIS analytics engine, which flags an open care gap when an eligible member has no qualifying evidence.", "sources": [{"label": "Enrollment", "icon": "ui:id-card", "sub": "Eligibility"}, {"label": "Claims", "icon": "ui:receipt", "sub": "Encounters"}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Fills"}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Results"}, {"label": "EHR and HIE", "icon": "ui:hospital", "sub": "Clinical feeds"}], "target": {"label": "Analytics engine", "icon": "ui:cpu"}, "then": {"label": "Open care gap", "icon": "ui:list-checks", "meta": "KED, EED"}, "motion": {"pulse": "none"}}</script></div>
@@ -318,7 +324,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="section" id="questions" style="--hm: 2" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
@@ -330,18 +336,19 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
           </ul>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Are the test charts real patient records?</h3><p>No. Every member, clinic and chart is invented, and each test chart says so in its footer.</p></div>
-          <div class="faq__item"><h3>Does the chart review call a live AI model?</h3><p>No. A rules-based reviewer stands in for the model, so the demo runs free. The prompts a model would get are on the process page.</p></div>
+          <div class="faq__item"><h3>Are the test charts real patient records?</h3><p>No. Every member, clinic and chart is invented.</p></div>
+          <div class="faq__item"><h3>Does the chart review call a live AI model?</h3><p>No. A rules-based reviewer stands in for the model, so the demo runs free.</p></div>
           <div class="faq__item"><h3>Which HEDIS measures does it cover?</h3><p>KED and EED, with the logic simplified. The other gaps on the dashboard are read-only.</p></div>
           <div class="faq__item"><h3>Can I try my own chart?</h3><p>Yes. Paste the text or upload a text-based PDF on any open KED or EED gap.</p></div>
-          <div class="faq__item"><h3>What did the production version change?</h3><p>At a national health plan it cut clinician chart approval time by about 15%, starting with KED and EED.</p></div>
+          <div class="faq__item"><h3>Who built this chart review prototype?</h3><p>Ahmed Hasan, a product manager on the production version, wrote the product plan and built the prototype by vibe coding with Claude Code.</p></div>
+          <div class="faq__item"><h3>What did the production version change?</h3><p>At a national health plan it cut clinician chart approval time by about 15%.</p></div>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">

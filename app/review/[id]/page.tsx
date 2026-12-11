@@ -123,7 +123,7 @@ function Review() {
         </CardBody>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_440px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_440px] [&>*]:min-w-0">
         <div className="space-y-6">
           <ChartViewer text={sub.documentText} review={sub.aiReview} name={sub.documentName} />
           <Card>

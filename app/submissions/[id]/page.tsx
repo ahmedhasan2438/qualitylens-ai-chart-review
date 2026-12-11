@@ -93,7 +93,7 @@ function Submission() {
         <DecisionBanner decision={decision} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_420px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_420px] [&>*]:min-w-0">
         <div className="space-y-6">
           <div data-tour="chart">
             <ChartViewer text={sub.documentText} review={sub.aiReview} name={sub.documentName} />
