@@ -167,15 +167,15 @@ Gap status transitions: `Open/Non-Compliant → (submit) Pending Review → (acc
 
 An interactive diagram with these nodes, left to right. Clicking a node shows a side panel explaining it.
 
-1. **Sources:** EHR/EMR systems (Epic, Cerner, athena), claims, labs, pharmacy, member eligibility/enrollment
+1. **Member and clinical data:** enrollment/eligibility, claims and encounters, pharmacy, labs, EHR feeds, registries, HIE (administrative, hybrid or ECDS reporting)
 2. **Integrations:** HL7/FHIR feeds, CCD/C-CDA, flat-file/SFTP, APIs
-3. **Prospective Quality Data Warehouse:** clinical + member data unified
-4. **Analytics engine:** runs HEDIS measure logic → generates care gaps per member per measure year
+3. **HEDIS analytics engine:** eligible population (age, sex, product line, enrollment, clinical criteria) → remove exclusions (hospice, measure-specific) → search for numerator evidence in the measurement period; evidence found closes the gap
+4. **Open gap flagged:** eligible + not excluded + no qualifying evidence = open gap, ranked by due date, risk, engagement, attribution and likelihood of closure, sent to the provider group
 5. **Provider SaaS app (QualityLens):** Quality Dashboard by provider group → member → gaps
 6. **Provider action:** Manage gap → submit chart
 7. **AI chart review:** LLM extraction + deterministic rules + confidence
 8. **Clinician review:** accept / reject
-9. **Outcome:** gap closed for the gap year, or remains open → feeds back to the warehouse and analytics
+9. **Outcome:** gap closed for the gap year, or remains open → an accepted chart feeds back to the analytics engine as supplemental evidence
 
 Add a "Play the flow" button that animates a token moving through the nodes. Steps 5–9 link to the matching live screen in the demo.
 

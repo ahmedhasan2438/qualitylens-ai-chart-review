@@ -306,13 +306,13 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="flow-h">Where QualityLens gets its care gaps</h2>
-          <p class="t-lead">Records from EHRs, claims, labs and pharmacy land in a quality data warehouse. An analytics engine runs the HEDIS logic and opens a gap wherever evidence is missing.</p>
-          <p>Providers close those gaps by sending the chart the data never captured.</p>
+          <h2 id="flow-h">How QualityLens flags a care gap</h2>
+          <p class="t-lead">The analytics engine finds members eligible for a measure, removes any with an approved exclusion, then looks for qualifying evidence in claims, pharmacy, lab and EHR data.</p>
+          <p>Eligible, not excluded and no qualifying evidence means an open gap. Providers close it with the chart the data never captured.</p>
           <a class="link" href="/how-it-works">See the 9-step process flow</a>
         </div>
         <div class="frame frame--split span-6 start-7" style="background: var(--g-alt)">
-          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "EHR, claims, lab, pharmacy and eligibility data flow into a quality data warehouse, which opens care gaps.", "sources": [{"label": "EHR and EMR", "icon": "ui:hospital", "sub": "Visit notes"}, {"label": "Claims", "icon": "ui:receipt", "sub": "Encounters"}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Results"}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Fills"}, {"label": "Eligibility", "icon": "ui:id-card", "sub": "Members"}], "target": {"label": "Quality warehouse", "icon": "ui:database"}, "then": {"label": "Care gaps", "icon": "ui:list-checks", "meta": "KED, EED"}, "motion": {"pulse": "none"}}</script></div>
+          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Enrollment, claims, pharmacy, lab and EHR data feed the HEDIS analytics engine, which flags an open care gap when an eligible member has no qualifying evidence.", "sources": [{"label": "Enrollment", "icon": "ui:id-card", "sub": "Eligibility"}, {"label": "Claims", "icon": "ui:receipt", "sub": "Encounters"}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Fills"}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Results"}, {"label": "EHR and HIE", "icon": "ui:hospital", "sub": "Clinical feeds"}], "target": {"label": "Analytics engine", "icon": "ui:cpu"}, "then": {"label": "Open care gap", "icon": "ui:list-checks", "meta": "KED, EED"}, "motion": {"pulse": "none"}}</script></div>
         </div>
       </div>
     </div>

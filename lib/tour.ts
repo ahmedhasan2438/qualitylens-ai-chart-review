@@ -48,7 +48,7 @@ const ACCEPT: TourStep[] = [
     href: "/dashboard",
     target: "group-header",
     title: "One provider group's view",
-    body: "Care gaps come from the quality data warehouse and analytics engine, scoped to the members attributed to ABC Health Care.",
+    body: "The analytics engine flags a care gap when an eligible member has no qualifying evidence. You see only members attributed to ABC Health Care.",
     advance: "next",
   },
   {

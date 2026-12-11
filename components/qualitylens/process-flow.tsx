@@ -32,7 +32,7 @@ function edgePath(from: number, to: number) {
   return `M${x} ${a.y + CH} L${x} ${b.y - 6}`;
 }
 
-// Outcome writes back to the warehouse.
+// An accepted chart goes back to the analytics engine as supplemental evidence.
 const FEEDBACK = `M${XS[2] + CW} ${YS[2] + CH / 2} L${W - 14} ${YS[2] + CH / 2} L${W - 14} ${YS[0] + CH / 2} L${XS[2] + CW + 6} ${YS[0] + CH / 2}`;
 
 export function ProcessFlow() {
@@ -117,7 +117,7 @@ export function ProcessFlow() {
               className={active === 9 ? "stroke-teal-600" : "stroke-slate-300 dark:stroke-slate-600"}
             />
             <text x={W - 20} y={(YS[0] + YS[2]) / 2 + CH / 2} transform={`rotate(-90 ${W - 20} ${(YS[0] + YS[2]) / 2 + CH / 2})`} textAnchor="middle" className="fill-slate-500 text-[11px] font-medium dark:fill-slate-400">
-              outcome written back
+              accepted charts close the gap
             </text>
           </svg>
 

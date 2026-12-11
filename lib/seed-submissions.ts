@@ -42,7 +42,7 @@ export function seedState(): { gaps: CareGap[]; submissions: ChartSubmission[]; 
       detail:
         g.compliance === "Compliant"
           ? `${g.measure} satisfied for ${fullName(m)} from ${g.source.toLowerCase()} data.`
-          : `${g.measure} gap generated for ${fullName(m)}: no qualifying evidence in warehouse data.`,
+          : `${g.measure} gap generated for ${fullName(m)}: eligible, not excluded, no qualifying evidence found.`,
     };
   });
 

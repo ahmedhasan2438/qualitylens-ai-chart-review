@@ -26,10 +26,10 @@ A second tour path covers a rejection: Jane Doe's EED chart is a referral only, 
 
 | # | Stage | In this prototype |
 |---|---|---|
-| 1 | Clinical and member sources: EHR/EMR, claims, labs, eligibility | Illustrated on `/how-it-works` |
+| 1 | Member and clinical data: enrollment, claims, pharmacy, labs, EHR, HIE | Illustrated on `/how-it-works` |
 | 2 | Integrations: HL7, FHIR, C-CDA, flat files | Illustrated |
-| 3 | Prospective Quality Data Warehouse | Illustrated |
-| 4 | Analytics engine runs HEDIS logic and opens care gaps | Seeded gaps |
+| 3 | HEDIS analytics engine: eligible population, exclusions, numerator evidence | Illustrated |
+| 4 | Open gap flagged and prioritized for the attributed provider group | Seeded gaps |
 | 5 | Quality Dashboard, scoped to a provider group | `/dashboard` |
 | 6 | Provider manages an open KED/EED gap and submits a chart | `/members/[id]/gaps/[gapId]/manage` |
 | 7 | AI chart review: extraction, rules, confidence | `/submissions/[id]` |
@@ -126,7 +126,7 @@ scripts/             sample chart generator, README screenshot capture
 
 - A deterministic reviewer stands in for the LLM. The production product used Azure OpenAI.
 - HEDIS logic is simplified: no exclusions, lookback periods, or NCQA value sets. See [NCQA HEDIS measures](https://www.ncqa.org/hedis/measures/).
-- Integrations and the warehouse are illustrated, not built. Care gaps are seeded.
+- Integrations and the analytics engine are illustrated, not built. Care gaps are seeded.
 - Sign-in uses demo personas. All people, clinics and record numbers are fictional.
 
 ## Context

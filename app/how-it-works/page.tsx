@@ -79,7 +79,7 @@ export default function HowItWorksPage() {
         <p className="text-sm font-medium text-teal-700 dark:text-teal-400">End-to-end process</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">From EHR data to a closed care gap</h1>
         <p className="mt-3 text-slate-600 dark:text-slate-300">
-          Patient records and member data flow into a quality warehouse. An analytics engine runs HEDIS logic and opens care gaps.
+          Member, claims and clinical data feed a HEDIS analytics engine, which flags a care gap when an eligible member has no qualifying evidence.
           Provider groups work those gaps, and AI-assisted chart review gets each submitted chart to a clinician&apos;s decision
           faster. Click any step, or play the flow.
         </p>
@@ -206,7 +206,7 @@ export default function HowItWorksPage() {
             <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700 dark:text-slate-300">
               <li>A deterministic, simulated reviewer stands in for the LLM, so the demo runs with no API key or PHI.</li>
               <li>HEDIS logic is simplified: no exclusions, lookback periods, or full NCQA value sets.</li>
-              <li>Data integrations and the warehouse are illustrated, not built. Gaps are seeded.</li>
+              <li>Data integrations and the analytics engine are illustrated, not built. Gaps are seeded.</li>
               <li>Sign-in and roles are demo personas. All people and organizations are fictional.</li>
             </ul>
           </CardBody>
