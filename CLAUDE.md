@@ -35,6 +35,8 @@ Match the portfolio site, which is Next.js on Vercel.
 - **Role routing happens client-side** in `components/qualitylens/role-guard.tsx`, not in middleware, because demo state lives in localStorage. The store uses `skipHydration`. `Providers` rehydrates it and sets `useHydrated`.
 - Dark mode is class-based (`html.dark`). The saved theme is applied by an inline script in `app/layout.tsx`.
 - The demo "today" is `DEMO_TODAY` in `lib/utils.ts`.
+- **The landing page (`/`) is a static page,** `public/site/index.html`, built with the design-taste-frontend skill and its kit (copied into `public/site/assets`), served at `/` by a rewrite in `next.config.ts`. Its deal: split hero, centred nav, close-word, column footer, solid buttons, stack mark, the Frost and slate palette (accent #0d7480) and Geist; moments word-highlight and liquid-type. Its "Start the guided demo" links to `/login?tour=accept`, which starts the tour. Re-run the skill's `gate.mjs public/site/index.html --root public` after editing it (waivers in `.taste-skill/waivers.json`).
+- The app screens share the landing palette through the teal and slate overrides at the top of `app/globals.css`.
 
 ## Personas and demo login
 

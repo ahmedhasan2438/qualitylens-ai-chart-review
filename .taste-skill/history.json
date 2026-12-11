@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "cool-white-slate"
+ ],
+ "types": [
+  "geist"
+ ],
+ "dealt": [
+  "geist",
+  "gabarito",
+  "host"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-12-11T15:09:03.024Z",
+   "seed": "f2c9169e"
+  },
+  {
+   "id": "liquid-type",
+   "at": "2026-12-11T15:09:03.024Z",
+   "seed": "f2c9169e"
+  }
+ ]
+}

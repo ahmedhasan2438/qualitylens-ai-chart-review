@@ -41,3 +41,10 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 tsconfig.tsbuildinfo
+
+# design-skill tool state (keep waivers and deal history, not browser profiles or shots)
+.taste-skill/chrome-*/
+.taste-skill/shots/
+.taste-skill/consistency/
+.taste-skill/*.log
+public/site/.taste-skill/

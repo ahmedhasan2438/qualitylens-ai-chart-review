@@ -1,0 +1,7 @@
+[
+  {
+    "check": "scroll-reveal",
+    "target": "frame--split > div.dg",
+    "reason": "The kit's own fanin diagram, set to pulse none, applies its one still state (node colours over 0.9 s) the first time it is on screen; nothing moves after that and no page script drives it."
+  }
+]

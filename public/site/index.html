@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QualityLens: AI chart review for HEDIS care gaps</title>
+<meta name="description" content="An interactive prototype where providers submit KED and EED charts, an AI quotes the evidence against the measure rules, and a clinician accepts or rejects each one.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QualityLens: AI chart review for HEDIS care gaps">
+<meta property="og:description" content="Submit a chart, read the AI's quoted evidence, then accept or reject it as the clinician. A working prototype with eight test charts.">
+<meta property="og:image" content="/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9fa">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : add once a custom domain exists -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/assets/system.css">
+<link rel="stylesheet" href="/site/assets/ui/cards.css">
+<link rel="stylesheet" href="/site/assets/motion/motion.css">
+<link rel="stylesheet" href="/site/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/site/assets/layout/layout.css">
+<link rel="stylesheet" href="/site/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
+  --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;
+  --p-inv-bg: #1f3038; --p-inv-surface: #2c3c44; --p-inv-ink: #f7f9fa; --p-inv-muted: #9ea7ab;
+  --p-inv-accent: #f7f9fa; --p-inv-accent-ink: #1f3038; --p-inv-action: #f7f9fa; --p-inv-action-ink: #1f3038;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="/site/assets/ui/base.css">
+<link rel="stylesheet" href="/site/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/site/assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="/site/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/site/assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="/site/assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/site/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/site/assets/moments/moments.js">
+<link rel="modulepreload" href="/site/assets/moments/lib.js">
+<link rel="modulepreload" href="/site/assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="/site/assets/moments/liquid-type/moment.js">
+<style>
+/* page CSS: inside visuals only */
+.hero__media > .stage { position: absolute; inset: 0; }
+#cases .panel { --p-h: 300px; }
+@media (min-width: 1024px) { #flow .frame { height: calc(100svh - var(--padt) - var(--padb)); } #flow .frame > .dg { height: 100%; } }
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel, .app > .app__pane > .ui { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+  #cases .panel { --p-h: 120px; }
+  #cases .card:has(.dg) .panel { --p-h: 216px; }
+}
+</style>
+</head>
+<body>
+<!-- type: software (an AI chart review app; a portfolio prototype of it)
+deal: hero split, nav nav-centre, close close-word, footer footer-columns, rhythm space, buttons solid, mark stack, grounds none (lit frames only)
+palette cool-white-slate (Frost and slate): a clinical off-white ground and a teal accent, the colours of exam rooms and lab reports; type geist
+moments: word-highlight on #principle (the statement section), liquid-type on the close's name -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>QualityLens</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#review">Review</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cases">Cases</a></div>
+      <div class="nav__item"><a class="nav__link" href="#flow">Flow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/login">Sign in</a>
+      <a class="btn btn--primary" href="/login?tour=accept">Start the guided demo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Working prototype with 8 test charts</p>
+        <h1 id="hero-h">AI chart review for HEDIS care gaps</h1>
+        <p class="hero__lead">A provider submits a chart for an open KED or EED gap. The AI quotes the evidence and checks the measure rules, then a clinician accepts or rejects it.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/login?tour=accept">Start the guided demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/how-it-works">See how it works</a></div>
+      </div>
+      <div class="hero__media frame--lit span-6 start-7" role="img" aria-label="John Doe's kidney health chart with the eGFR and uACR results marked by the AI, and its result: Met at 94% confidence">
+        <div class="stage stage--fade-b">
+          <div class="at-corner to-edge" style="--ax: 40px; --ay: 48px; --ax-sm: 16px; --ay-sm: 24px" data-ui-loop>
+            <div class="ui ui-doc" data-ui="doc">
+              <article class="ui-doc__page">
+                <div class="ui-doc__label">Office visit, 03/14/2026</div>
+                <div class="ui-doc__title">John Doe · kidney health evaluation</div>
+                <div class="ui-doc__text">Labs resulted 03/14/2026 for type 2 diabetes follow-up.</div>
+                <div class="ui-doc__text"><mark class="ui-doc__mark is-on">eGFR 72 mL/min/1.73m2</mark> (CKD-EPI 2021). Kidney function stable.</div>
+                <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="uACR" data-msg="Resulted at 18 mg/g, dated 03/14/2026." data-where="Rule: uACR resulted in 2026">uACR 18 mg/g</mark> (urine albumin/creatinine ratio), within normal limits.</div>
+                <div class="ui-doc__text">Continue metformin 1000 mg. Repeat kidney health evaluation in 12 months.</div>
+                <div class="ui-doc__text">Hypertension controlled on lisinopril 10 mg daily.</div>
+                <div class="ui-doc__text">Vitals: BP 128/78, HR 72, weight 196 lb, BMI 29.1.</div>
+                <div class="ui-doc__text">Monofilament sensation intact on both feet. No edema or foamy urine reported.</div>
+                <div class="ui-doc__text">HbA1c 7.1%. LDL cholesterol 94 mg/dL.</div>
+                <div class="ui-doc__text">Follow up in 6 months. Electronically signed by Maya Patel, MD.</div>
+              </article>
+              <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>eGFR</span></div>
+                <div class="ui-doc__msg" data-doc-msg>Resulted at 72, dated 03/14/2026.</div>
+                <div class="ui-doc__where" data-doc-where>Rule: eGFR resulted in 2026</div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">AI review</span><span>94% confidence</span></div>
+          <div class="ly-float__title">Met: both tests resulted in 2026</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="review" aria-labelledby="review-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="review-h" class="span-5">Every submitted chart, with its evidence marked</h2>
+        <p class="span-6 start-7">The clinician's queue lists each chart with the AI's result and confidence. Open one to read the exact lines the AI used and the rule each one passed or failed. <a class="link" href="/login">Sign in as the clinician</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The review queue with ten charts beside Linda Nguyen's eye exam chart, where the AI marked a vision screening as not a retinal exam" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Pending" data-work="Reviewing" data-done="Accepted">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Review queue <i>/</i> <b>Pending</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Pending<em>6</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Past SLA<em>1</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Decided</span>
+                <span class="ui-win__label">Measures</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>KED</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>EED</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Member</span><span>Chart</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LN</span><span class="ui-win__who">Linda Nguyen</span><span class="ui-win__sub">EED · vision screening only · 55%</span><span class="ui-win__st is-you" data-st>Needs review</span><span class="ui-win__age">7d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AT</span><span class="ui-win__who">Aisha Thompson</span><span class="ui-win__sub">KED · eGFR and uACR resulted · 94%</span><span class="ui-win__st" data-st>Pending</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">DO</span><span class="ui-win__who">David Okafor</span><span class="ui-win__sub">KED · uACR missing · 88%</span><span class="ui-win__st" data-st>Pending</span><span class="ui-win__age">3d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GM</span><span class="ui-win__who">George Miller</span><span class="ui-win__sub">KED · testing only recommended · 62%</span><span class="ui-win__st is-you" data-st>Needs review</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">LN</span><span class="ui-win__who">Linda Nguyen</span><span class="ui-win__sub">KED · results dated 2025 · 90%</span><span class="ui-win__st" data-st>Pending</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">JD</span><span class="ui-win__who">John Doe</span><span class="ui-win__sub">KED · eGFR and uACR resulted · 94%</span><span class="ui-win__st" data-st>Pending</span><span class="ui-win__age">now</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">JD</span><span class="ui-win__who">Jane Doe</span><span class="ui-win__sub">EED · referral only · 90%</span><span class="ui-win__st is-done" data-st>Rejected</span><span class="ui-win__age">2d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">RC</span><span class="ui-win__who">Robert Chen</span><span class="ui-win__sub">EED · dilated retinal exam · 96%</span><span class="ui-win__st is-done" data-st>Accepted</span><span class="ui-win__age">5d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MR</span><span class="ui-win__who">Michael Ross</span><span class="ui-win__sub">EED · conflicting image dates · 58%</span><span class="ui-win__st is-done" data-st>Accepted</span><span class="ui-win__age">6d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">PH</span><span class="ui-win__who">Patricia Hall</span><span class="ui-win__sub">KED · testing only recommended · 62%</span><span class="ui-win__st is-done" data-st>Rejected</span><span class="ui-win__age">8d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Annual wellness visit, 07/22/2026 · Riverside Family Medicine</div>
+              <div class="ui-doc__title">Linda Nguyen · diabetic eye exam</div>
+              <div class="ui-doc__text">Health maintenance review with Kevin Lund, MD.</div>
+              <div class="ui-doc__text"><mark class="ui-doc__mark is-on">Vision screening</mark> performed in office: Snellen 20/25 OD, 20/25 OS.</div>
+              <div class="ui-doc__text">Hearing screen: whisper test normal on both sides.</div>
+              <div class="ui-doc__text">Depression screening (PHQ-2): score 0.</div>
+              <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="No eye care professional" data-msg="No optometrist or ophthalmologist is named." data-where="Rule: exam by an eye care professional">Reading glasses</mark>, no eye complaints.</div>
+              <div class="ui-doc__text">Type 1 diabetes, well controlled on current therapy.</div>
+              <div class="ui-doc__text">Preventive care up to date except as noted.</div>
+              <div class="ui-doc__text">Vitals: BP 122/76, HR 68, weight 141 lb.</div>
+              <div class="ui-doc__text">HbA1c 6.9% at the last draw; continue insulin pump settings.</div>
+              <div class="ui-doc__text">Flu vaccine given today, left arm.</div>
+              <div class="ui-doc__text">Return in 12 months for the next annual wellness visit.</div>
+              <div class="ui-doc__text">Electronically signed by Kevin Lund, MD on 07/22/2026.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Needs human review</span></div>
+              <div class="ui-doc__msg" data-doc-msg>A vision screening is not a retinal exam.</div>
+              <div class="ui-doc__where" data-doc-where>Rule: retinal exam documented · 55% confidence</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="cases" aria-labelledby="cases-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="cases-h">Catches the charts that trip reviewers. <span class="muted">Each case is a test chart in the demo.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Marks a referral chart as Not Met</h3>
+            <p>Jane Doe's note books an ophthalmology visit for January. The AI marks the referral line and returns Not Met.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax: 32px; --ay: 40px; --ay-sm: 24px">
+                <div class="ui ui-doc" data-ui="doc">
+                  <article class="ui-doc__page">
+                    <div class="ui-doc__label">Office visit, 10/04/2026</div>
+                    <div class="ui-doc__title">Jane Doe · diabetic eye exam</div>
+                    <div class="ui-doc__text"><mark class="ui-doc__mark is-on">Referred to ophthalmology</mark> for a diabetic eye exam.</div>
+                    <div class="ui-doc__text">Appointment scheduled for 01/12/2027.</div>
+                    <div class="ui-doc__text">Patient reports no vision changes, floaters or blurred vision.</div>
+                    <div class="ui-doc__text">Last diabetic eye exam was more than two years ago, per patient.</div>
+                    <div class="ui-doc__text">HbA1c today, point of care: 7.4%.</div>
+                    <div class="ui-doc__text">Hyperlipidemia: continue atorvastatin 20 mg.</div>
+                  </article>
+                  <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                    <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Not met</span></div>
+                    <div class="ui-doc__msg" data-doc-msg>A referral is not a completed exam.</div>
+                    <div class="ui-doc__where" data-doc-where>Rule: exam performed</div>
+                  </aside>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Checks every measure rule in order</h3>
+            <p>For kidney health it needs a resulted eGFR, a resulted uACR and both dated inside 2026.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 340px; --ax: max(24px, 50% - 170px); --ay: 40px; --ay-sm: 24px" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">John Doe · kidney health rules</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">eGFR 72 resulted</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">uACR 18 mg/g resulted</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Both dated inside 2026</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Completed, not only ordered</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Confidence above 70%</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Sends unsure charts to a clinician</h3>
+          <p>Anything under 70% confidence, or with conflicting dates, lands in the queue as Needs Human Review.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: 32px; --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">LN</span><span class="ui-note__text"><span class="ui-note__title">Linda Nguyen needs review<time>now</time></span><span class="ui-note__body">Vision screening only, 55% confidence</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">GM</span><span class="ui-note__text"><span class="ui-note__title">George Miller needs review<time>1d</time></span><span class="ui-note__body">Testing only recommended, 62%</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">MR</span><span class="ui-note__text"><span class="ui-note__title">Michael Ross needs review<time>6d</time></span><span class="ui-note__body">Image dates conflict, 58%</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Routes every chart to a clinician</h3>
+          <p>Met, Not Met and Needs Human Review all go to the clinical team. Only their decision closes the gap.</p>
+          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "Every AI result, Met, Not Met or Unsure, goes to a clinician who accepts or rejects the chart.", "center": {"label": "Clinician", "icon": "ui:user-check"}, "spokes": [{"label": "Met", "icon": "ui:check"}, {"label": "Not Met", "icon": "ui:x"}, {"label": "Unsure", "icon": "ui:scan-text"}]}</script></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="principle" data-moment="word-highlight" aria-label="How decisions are made">
+    <div class="wrap">
+      <p class="t-label">How decisions are made</p>
+      <p class="mo-wh__text">QualityLens never closes a gap on its own. It quotes the chart, checks the measure rules and scores its confidence, then <strong>a clinician</strong> accepts or rejects every chart.</p>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="flow-h">Where QualityLens gets its care gaps</h2>
+          <p class="t-lead">Records from EHRs, claims, labs and pharmacy land in a quality data warehouse. An analytics engine runs the HEDIS logic and opens a gap wherever evidence is missing.</p>
+          <p>Providers close those gaps by sending the chart the data never captured.</p>
+          <a class="link" href="/how-it-works">See the 9-step process flow</a>
+        </div>
+        <div class="frame frame--split span-6 start-7" style="background: var(--g-alt)">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "EHR, claims, lab, pharmacy and eligibility data flow into a quality data warehouse, which opens care gaps.", "sources": [{"label": "EHR and EMR", "icon": "ui:hospital", "sub": "Visit notes"}, {"label": "Claims", "icon": "ui:receipt", "sub": "Encounters"}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Results"}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Fills"}, {"label": "Eligibility", "icon": "ui:id-card", "sub": "Members"}], "target": {"label": "Quality warehouse", "icon": "ui:database"}, "then": {"label": "Care gaps", "icon": "ui:list-checks", "meta": "KED, EED"}, "motion": {"pulse": "none"}}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="questions-h">Questions</h2>
+          <p class="muted">What the prototype is, and what it leaves out.</p>
+          <ul class="stack-3" style="list-style: none; margin: 0; padding: 0">
+            <li><a class="link" href="/samples"><img class="ic ic-40" src="/site/assets/icons/pdf.svg" alt="" width="40" height="40" data-icon="pdf"> Test charts</a></li>
+            <li><a class="link" href="https://github.com/ahmedhasan2438/qualitylens-ai-chart-review"><img class="ic ic-40 ic-ink" src="/site/assets/icons/github.svg" alt="" width="40" height="39" data-icon="github"> Source code</a></li>
+          </ul>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Are the test charts real patient records?</h3><p>No. Every member, clinic and chart is invented, and each test chart says so in its footer.</p></div>
+          <div class="faq__item"><h3>Does the chart review call a live AI model?</h3><p>No. A rules-based reviewer stands in for the model, so the demo runs free. The prompts a model would get are on the process page.</p></div>
+          <div class="faq__item"><h3>Which HEDIS measures does it cover?</h3><p>KED and EED, with the logic simplified. The other gaps on the dashboard are read-only.</p></div>
+          <div class="faq__item"><h3>Can I try my own chart?</h3><p>Yes. Paste the text or upload a text-based PDF on any open KED or EED gap.</p></div>
+          <div class="faq__item"><h3>What did the production version change?</h3><p>At a national health plan it cut clinician chart approval time by about 15%, starting with KED and EED.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Try the full review loop</h2><p class="t-lead">Two personas, eight test charts, about two minutes.</p></div>
+        <a class="btn btn--primary" href="/login?tour=accept">Start the guided demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word mo-lt__type" data-moment="liquid-type" aria-hidden="true">QualityLens</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>QualityLens</a>
+          <p class="footer__lede">AI chart review for HEDIS care gaps</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Review</h3><ul><li><a href="#review">Review queue</a></li><li><a href="/login">Sign in</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Cases</h3><ul><li><a href="#cases">Hard cases</a></li><li><a href="/samples">Test charts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Flow</h3><ul><li><a href="#flow">Data flow</a></li><li><a href="/how-it-works">Process flow</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">Questions</a></li><li><a href="https://github.com/ahmedhasan2438/qualitylens-ai-chart-review">Source code</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 QualityLens. Illustrative prototype with synthetic data. Not affiliated with or representing any employer's product.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/login?tour=accept">Start the guided demo</a>
+</nav>
+
+<script type="module" src="/site/assets/system.js"></script>
+<script type="module" src="/site/assets/motion/motion.js"></script>
+<script type="module" src="/site/assets/layout/layout.js"></script>
+<script type="module" src="/site/assets/diagrams/mount.js"></script>
+</body>
+</html>

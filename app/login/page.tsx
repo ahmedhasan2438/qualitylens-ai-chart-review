@@ -8,8 +8,11 @@ import { DEMO_USERS } from "@/lib/seed";
 import { useDemo } from "@/lib/store";
 import type { Role } from "@/lib/types";
 import { ArrowRight, ClipboardCheck, Stethoscope } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useHydrated } from "@/lib/store";
+import type { TourPath } from "@/lib/tour";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useStartTour } from "@/components/qualitylens/tour";
 
 const PERSONAS: { role: Role; icon: typeof Stethoscope; blurb: string }[] = [
   {
@@ -23,6 +26,21 @@ const PERSONAS: { role: Role; icon: typeof Stethoscope; blurb: string }[] = [
     blurb: "Works the review queue, checks the chart against the AI's evidence, and accepts or rejects it to close the gap.",
   },
 ];
+
+/** The landing page's "Start the guided demo" links here with ?tour=accept|reject. */
+function TourFromLink() {
+  const params = useSearchParams();
+  const hydrated = useHydrated((s) => s.hydrated);
+  const start = useStartTour();
+  const started = useRef(false);
+  useEffect(() => {
+    const path = params.get("tour");
+    if (!hydrated || started.current || (path !== "accept" && path !== "reject")) return;
+    started.current = true;
+    start(path as TourPath);
+  }, [hydrated, params, start]);
+  return null;
+}
 
 export default function LoginPage() {
   const login = useDemo((s) => s.login);
@@ -54,6 +72,7 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto grid w-full max-w-5xl flex-1 gap-8 px-4 py-12 md:grid-cols-[1.3fr_1fr]">
+      <TourFromLink />
       <section aria-labelledby="personas-heading">
         <h1 className="text-2xl font-semibold tracking-tight">Sign in to QualityLens</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
