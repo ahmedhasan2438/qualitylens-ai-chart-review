@@ -54,6 +54,9 @@
 <style>
 /* page CSS: inside visuals only */
 .hero__media > .stage { position: absolute; inset: 0; }
+/* one sentence: as tall as its words, not a whole screen, so no blank stretch under it */
+#principle { height: auto; min-height: 0; padding-block: var(--s-7) 0; }
+#principle .t-label { margin-bottom: var(--s-4); }
 #cases .panel { --p-h: 300px; }
 @media (min-width: 640px) and (max-width: 1023px) { #cases .panel { --p-h: 440px; } #flow .frame { aspect-ratio: auto; height: 560px; } #flow .frame > .dg { height: 100%; } }
 @media (min-width: 800px) and (max-width: 1023px) { #cases .panel { --p-h: 580px; } #flow .frame { height: 810px; } }
@@ -76,6 +79,7 @@
   .app.ui { grid-template-rows: minmax(0, 1fr); }
   .app > .app__pane--list { display: none; }
   .app > .app__pane + .app__pane { border-top: 0; }
+  #principle { padding-top: 0; }
   #cases .panel { --p-h: 168px; }
   #cases .panel:has(.ui-checks) { --p-h: 234px; }
   #cases .panel:has(.ui-notify) { --p-h: 164px; }
