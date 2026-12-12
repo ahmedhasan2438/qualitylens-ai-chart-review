@@ -1,7 +1,7 @@
 [
   {
     "check": "scroll-reveal",
-    "target": "frame--split > div.dg",
+    "target": "explain__dg > div.dg",
     "reason": "The owner asked for the diagrams to play on every screen, phones included. This is the kit's own pulse loop starting when the diagram is on screen; it has a pause button and rests under reduced motion."
   },
   {

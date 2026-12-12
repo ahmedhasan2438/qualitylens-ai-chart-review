@@ -58,11 +58,19 @@
 #principle { height: auto; min-height: 0; padding-block: var(--s-7) 0; }
 #principle .t-label { margin-bottom: var(--s-4); }
 #cases .panel { --p-h: 300px; }
-@media (min-width: 640px) and (max-width: 1023px) { #cases .panel { --p-h: 440px; } #flow .frame { aspect-ratio: auto; height: 560px; } #flow .frame > .dg { height: 100%; } }
-@media (min-width: 800px) and (max-width: 1023px) { #cases .panel { --p-h: 580px; } #flow .frame { height: 810px; } }
+@media (min-width: 640px) and (max-width: 1023px) { #cases .panel { --p-h: 440px; } }
+@media (min-width: 800px) and (max-width: 1023px) { #cases .panel { --p-h: 580px; } }
 /* tablets: the cards are shorter than two screens, so the section fits them */
 @media (min-width: 640px) and (max-width: 1023px) { #cases { height: auto; min-height: 0; } #cases > .wrap { height: auto; min-height: 0; grid-template-rows: auto auto; row-gap: var(--s-8); } }
-@media (min-width: 1024px) { #flow .frame { height: calc(100svh - var(--padt) - var(--padb)); } #flow .frame > .dg { height: 100%; } }
+/* background, not a product step: a boxed side note, only as tall as its content */
+#flow { height: auto; min-height: 0; padding-block: var(--s-9) 0; }
+.explain { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: center; padding: var(--s-7); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.explain__text { display: grid; gap: var(--s-4); }
+.explain h2 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.02em; }
+.explain .t-label { color: var(--muted); display: flex; align-items: center; gap: var(--s-2); }
+.explain__dg { height: 380px; min-width: 0; }
+.explain__dg > .dg { height: 100%; }
+@media (max-width: 1023px) { .explain { grid-template-columns: minmax(0, 1fr); } .explain__dg { height: 320px; } }
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
@@ -88,9 +96,10 @@
   #cases .ui-check { height: 28px; }
   #cases .stage { --fade-h: 16px; }
   #cases .panel:has(.dg) { --p-h: 224px; }
-  #flow .frame { aspect-ratio: auto; height: 300px; margin-top: var(--s-5); }
+  #flow { padding-top: var(--s-8); }
+  .explain { padding: var(--s-5); gap: var(--s-5); }
+  .explain__dg { height: 280px; margin-inline: calc(var(--s-4) * -1); }
   .hero__media .ly-float { display: none; }
-  #flow .frame > .dg { height: 100%; }
 }
 </style>
 </head>
@@ -106,7 +115,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#review">Review</a></div>
       <div class="nav__item"><a class="nav__link" href="#cases">Cases</a></div>
-      <div class="nav__item"><a class="nav__link" href="#flow">Flow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#flow">Background</a></div>
       <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
     </nav>
     <div class="nav__actions">
@@ -322,14 +331,13 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
 
   <section class="section" id="flow" aria-labelledby="flow-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2 id="flow-h">How QualityLens flags a care gap</h2>
-          <p class="t-lead">The analytics engine finds eligible members, removes exclusions, then looks for proof of care in claims, pharmacy, lab and health records. No proof means an open gap.</p>
+      <div class="explain">
+        <div class="explain__text">
+          <p class="t-label"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v3.6M8 4.9v.2" stroke-linecap="round"/></svg>Good to know</p>
+          <h2 id="flow-h">How care gaps are flagged today</h2>
+          <p>A health plan's analytics engine does this before QualityLens opens a chart. It finds eligible members, removes exclusions, then looks for proof of care in claims, pharmacy, lab and health records. No proof means an open gap.</p>
         </div>
-        <div class="frame frame--split span-6 start-7" style="background: var(--g-alt)">
-          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Enrollment, claims, pharmacy, lab and health record data feed the analytics engine, which flags an open care gap when an eligible member has no qualifying evidence.", "sources": [{"label": "Enrollment", "icon": "ui:id-card", "sub": "Who is covered", "cap": true}, {"label": "Claims", "icon": "ui:receipt", "sub": "Billed visits", "cap": true}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Filled prescriptions", "cap": true}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Test results", "cap": true}, {"label": "Health records", "icon": "ui:hospital", "sub": "From clinics", "cap": true}], "target": {"label": "Analytics engine", "icon": "ui:cpu"}, "then": {"label": "Open care gap", "icon": "ui:list-checks", "meta": "KED, EED"}, "phoneLoop": true}</script></div>
-        </div>
+        <div class="explain__dg"><div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Enrollment, claims, pharmacy, lab and health record data feed the analytics engine, which flags an open care gap when an eligible member has no qualifying evidence.", "sources": [{"label": "Enrollment", "icon": "ui:id-card", "sub": "Who is covered", "cap": true}, {"label": "Claims", "icon": "ui:receipt", "sub": "Billed visits", "cap": true}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Filled prescriptions", "cap": true}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Test results", "cap": true}, {"label": "Health records", "icon": "ui:hospital", "sub": "From clinics", "cap": true}], "target": {"label": "Analytics engine", "icon": "ui:cpu"}, "then": {"label": "Open care gap", "icon": "ui:list-checks", "meta": "KED, EED"}, "phoneLoop": true}</script></div></div>
       </div>
     </div>
   </section>
@@ -346,7 +354,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
           </ul>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Are the test charts real patient records?</h3><p>No. Every member, clinic and chart is invented.</p></div>
+          <div class="faq__item"><h3>Are the test charts real patient records?</h3><p>No. We made up every member, clinic and chart, so there is no patient data here.</p></div>
           <div class="faq__item"><h3>Does the chart review call a live AI model?</h3><p>No. A rules-based reviewer stands in for the model, so the demo runs free.</p></div>
           <div class="faq__item"><h3>Which HEDIS measures does it cover?</h3><p>KED and EED, with the logic simplified. The other gaps on the dashboard are read-only.</p></div>
           <div class="faq__item"><h3>Can I try my own chart?</h3><p>Yes. Paste the text or upload a text-based PDF on any open KED or EED gap.</p></div>
@@ -375,7 +383,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
         </div>
         <div class="span-2 footer__col"><h3>Review</h3><ul><li><a href="#review">Review queue</a></li><li><a href="/login">Sign in</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Cases</h3><ul><li><a href="#cases">Hard cases</a></li><li><a href="/samples">Test charts</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Flow</h3><ul><li><a href="#flow">Data flow</a></li><li><a href="/how-it-works">Process flow</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Background</h3><ul><li><a href="#flow">How gaps are flagged</a></li><li><a href="/how-it-works">Process flow</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">Questions</a></li><li><a href="https://github.com/ahmedhasan2438/qualitylens-ai-chart-review">Source code</a></li></ul></div>
       </div>
       <div class="footer__legal">
