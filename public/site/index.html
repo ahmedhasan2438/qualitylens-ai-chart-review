@@ -56,7 +56,7 @@
 .hero__media > .stage { position: absolute; inset: 0; }
 #cases .panel { --p-h: 300px; }
 @media (min-width: 640px) and (max-width: 1023px) { #cases .panel { --p-h: 440px; } #flow .frame { aspect-ratio: auto; height: 560px; } #flow .frame > .dg { height: 100%; } }
-@media (min-width: 800px) and (max-width: 1023px) { #cases .panel { --p-h: 580px; } #flow .frame { height: 720px; } }
+@media (min-width: 800px) and (max-width: 1023px) { #cases .panel { --p-h: 580px; } #flow .frame { height: 810px; } }
 @media (min-width: 1024px) { #flow .frame { height: calc(100svh - var(--padt) - var(--padb)); } #flow .frame > .dg { height: 100%; } }
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
@@ -76,9 +76,13 @@
   .app.ui { grid-template-rows: minmax(0, 1fr); }
   .app > .app__pane--list { display: none; }
   .app > .app__pane + .app__pane { border-top: 0; }
-  #cases .panel { --p-h: 120px; }
-  #cases .card:has(.dg) .panel { --p-h: 216px; }
-  #flow .frame { aspect-ratio: 16 / 10; }
+  #cases .panel { --p-h: 168px; }
+  #cases .panel:has(.ui-checks) { --p-h: 234px; }
+  #cases .panel:has(.ui-notify) { --p-h: 164px; }
+  #cases .ui-check { height: 28px; }
+  #cases .stage { --fade-h: 16px; }
+  #cases .panel:has(.dg) { --p-h: 224px; }
+  #flow .frame { aspect-ratio: auto; height: 300px; margin-top: var(--s-5); }
   .hero__media .ly-float { display: none; }
   #flow .frame > .dg { height: 100%; }
 }
@@ -124,7 +128,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
             <div class="ui ui-doc" data-ui="doc">
               <article class="ui-doc__page">
                 <div class="ui-doc__label">Office visit, 03/14/2026</div>
-                <div class="ui-doc__title">John Doe · kidney health evaluation</div>
+                <div class="ui-doc__title">John Doe · kidney health</div>
                 <div class="ui-doc__text">Labs resulted 03/14/2026 for type 2 diabetes follow-up.</div>
                 <div class="ui-doc__text"><mark class="ui-doc__mark is-on">eGFR 72 mL/min/1.73m2</mark> (CKD-EPI 2021). Kidney function stable.</div>
                 <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="uACR" data-msg="Resulted at 18 mg/g, dated 03/14/2026." data-where="Rule: uACR resulted in 2026">uACR 18 mg/g</mark> (urine albumin/creatinine ratio), within normal limits.</div>
@@ -229,20 +233,20 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="cases-h">Catches the charts that trip reviewers. <span class="muted">Each case is a test chart in the demo.</span></h2>
+          <h2 id="cases-h">Catches the charts that trip reviewers</h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
             <h3>Marks a referral chart as Not Met</h3>
-            <p>Jane Doe's note books an ophthalmology visit for January. The AI marks the referral line and returns Not Met.</p>
+            <p>Jane Doe's note only books an eye visit. The AI marks it and returns Not Met.</p>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max: 440px; --ax: 24px; --ay: 40px; --ay-sm: 24px">
+              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max: 440px; --ax: 24px; --ay: 40px; --ay-sm: 16px">
                 <div class="ui ui-doc" data-ui="doc">
                   <article class="ui-doc__page">
                     <div class="ui-doc__label">Office visit, 10/04/2026</div>
-                    <div class="ui-doc__title">Jane Doe · diabetic eye exam</div>
-                    <div class="ui-doc__text"><mark class="ui-doc__mark is-on">Referred to ophthalmology</mark> for a diabetic eye exam.</div>
-                    <div class="ui-doc__text">Appointment scheduled for 01/12/2027.</div>
+                    <div class="ui-doc__title">Jane Doe · eye exam</div>
+                    <div class="ui-doc__text"><mark class="ui-doc__mark is-on">Referred</mark> to ophthalmology.</div>
+                    <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="Not met" data-msg="The visit has not happened yet." data-where="Rule: exam dated in 2026">Appointment scheduled</mark> for 01/12/2027.</div>
                     <div class="ui-doc__text">Patient reports no vision changes, floaters or blurred vision.</div>
                     <div class="ui-doc__text">Last diabetic eye exam was more than two years ago, per patient.</div>
                     <div class="ui-doc__text">HbA1c today, point of care: 7.4%.</div>
@@ -259,9 +263,9 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
           </article>
           <article class="card card--row card--open span-6">
             <h3>Checks every measure rule in order</h3>
-            <p>For kidney health it needs a resulted eGFR, a resulted uACR and both dated inside 2026.</p>
+            <p>One blood and one urine test, in 2026.</p>
             <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 340px; --ax: max(24px, 50% - 170px); --ay: 40px; --ay-sm: 24px" data-ui-loop>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 340px; --ax: max(24px, 50% - 170px); --ay: 40px; --ay-sm: 16px" data-ui-loop>
                 <div class="ui ui-panel ui-checks" data-ui="checklist">
                   <div class="ui-checks__head"><div class="ui-title">John Doe · kidney health rules</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
                   <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
@@ -281,9 +285,9 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
       <div class="grid">
         <article class="card card--row card--open span-6">
           <h3>Sends unsure charts to a clinician</h3>
-          <p>Anything under 70% confidence, or with conflicting dates, lands in the queue as Needs Human Review.</p>
+          <p>Under 70% confidence or with conflicting dates, a chart lands in the review queue.</p>
           <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: 24px; --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: 24px; --ay: calc(100% - 180px); --ay-sm: 16px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
                   <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">LN</span><span class="ui-note__text"><span class="ui-note__title">Linda Nguyen<time>now</time></span><span class="ui-note__body">EED needs review, 55%</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
@@ -296,8 +300,8 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
         </article>
         <article class="card card--row card--open span-6">
           <h3>Routes every chart to a clinician</h3>
-          <p>Met, Not Met and Needs Human Review all go to the clinical team. Only their decision closes the gap.</p>
-          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "Every AI result, Met, Not Met or Unsure, goes to a clinician who accepts or rejects the chart.", "center": {"label": "Clinician", "icon": "ui:user-check"}, "spokes": [{"label": "Met", "icon": "ui:check"}, {"label": "Not Met", "icon": "ui:x"}, {"label": "Unsure", "icon": "ui:scan-text"}]}</script></div></div>
+          <p>Met, Not Met or Unsure, each one goes to a clinician. Only they close the gap.</p>
+          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "Every AI result, Met, Not Met or Unsure, goes to a clinician who accepts or rejects the chart.", "center": {"label": "Clinician", "icon": "ui:user-check", "kindCompact": "core-pill"}, "spokes": [{"label": "Met", "icon": "ui:check", "kindCompact": "pill"}, {"label": "Not Met", "icon": "ui:x", "kindCompact": "pill"}, {"label": "Unsure", "icon": "ui:scan-text", "kindCompact": "pill"}], "phoneLoop": true}</script></div></div>
         </article>
       </div>
     </div>
@@ -315,10 +319,10 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
       <div class="grid">
         <div class="span-5 stack-5">
           <h2 id="flow-h">How QualityLens flags a care gap</h2>
-          <p class="t-lead">The analytics engine finds members eligible for a measure, removes exclusions, then looks for qualifying evidence in claims, pharmacy, lab and EHR data. No evidence means an open gap.</p>
+          <p class="t-lead">The analytics engine finds eligible members, removes exclusions, then looks for proof of care in claims, pharmacy, lab and health records. No proof means an open gap.</p>
         </div>
         <div class="frame frame--split span-6 start-7" style="background: var(--g-alt)">
-          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Enrollment, claims, pharmacy, lab and EHR data feed the HEDIS analytics engine, which flags an open care gap when an eligible member has no qualifying evidence.", "sources": [{"label": "Enrollment", "icon": "ui:id-card", "sub": "Eligibility"}, {"label": "Claims", "icon": "ui:receipt", "sub": "Encounters"}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Fills"}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Results"}, {"label": "EHR and HIE", "icon": "ui:hospital", "sub": "Clinical feeds"}], "target": {"label": "Analytics engine", "icon": "ui:cpu"}, "then": {"label": "Open care gap", "icon": "ui:list-checks", "meta": "KED, EED"}, "motion": {"pulse": "none"}}</script></div>
+          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Enrollment, claims, pharmacy, lab and health record data feed the analytics engine, which flags an open care gap when an eligible member has no qualifying evidence.", "sources": [{"label": "Enrollment", "icon": "ui:id-card", "sub": "Who is covered", "cap": true}, {"label": "Claims", "icon": "ui:receipt", "sub": "Billed visits", "cap": true}, {"label": "Pharmacy", "icon": "ui:pill", "sub": "Filled prescriptions", "cap": true}, {"label": "Labs", "icon": "ui:flask-conical", "sub": "Test results", "cap": true}, {"label": "Health records", "icon": "ui:hospital", "sub": "From clinics", "cap": true}], "target": {"label": "Analytics engine", "icon": "ui:cpu"}, "then": {"label": "Open care gap", "icon": "ui:list-checks", "meta": "KED, EED"}, "phoneLoop": true}</script></div>
         </div>
       </div>
     </div>
@@ -384,5 +388,6 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
 <script type="module" src="/site/assets/motion/motion.js"></script>
 <script type="module" src="/site/assets/layout/layout.js"></script>
 <script type="module" src="/site/assets/diagrams/mount.js"></script>
+<script type="module" src="/site/phone-motion.js"></script>
 </body>
 </html>

@@ -2,6 +2,16 @@
   {
     "check": "scroll-reveal",
     "target": "frame--split > div.dg",
-    "reason": "The kit's own fanin diagram, set to pulse none, applies its one still state (node colours over 0.9 s) the first time it is on screen; nothing moves after that and no page script drives it."
+    "reason": "The owner asked for the diagrams to play on every screen, phones included. This is the kit's own pulse loop starting when the diagram is on screen; it has a pause button and rests under reduced motion."
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "div.panel > div.dg",
+    "reason": "The owner asked for the diagrams to play on every screen, phones included. This is the kit's own pulse loop starting when the diagram is on screen; it has a pause button and rests under reduced motion."
+  },
+  {
+    "check": "cut-text",
+    "target": "dg-node--tile:nth-of-type(1) > span.dg-cap",
+    "reason": "The kit sets a small diagram's label under its icon tile, so it sits outside that tile by design. The owner asked for these labels; screenshots at 390 and 1024 show every one whole, inside the frame."
   }
 ]

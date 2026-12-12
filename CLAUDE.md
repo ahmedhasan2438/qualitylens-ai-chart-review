@@ -36,6 +36,7 @@ Match the portfolio site, which is Next.js on Vercel.
 - Dark mode is class-based (`html.dark`). The saved theme is applied by an inline script in `app/layout.tsx`.
 - The demo "today" is `DEMO_TODAY` in `lib/utils.ts`.
 - **The landing page (`/`) is a static page,** `public/site/index.html`, built with the design-taste-frontend skill and its kit (copied into `public/site/assets`), served at `/` by a rewrite in `next.config.ts`. Its deal: split hero, centred nav, close-word, column footer, solid buttons, stack mark, the Frost and slate palette (accent #0d7480) and Geist; moments word-highlight and liquid-type. Its "Start the guided demo" links to `/login?tour=accept`, which starts the tour. Re-run the skill's `gate.mjs public/site/index.html --root public` after editing it (waivers in `.taste-skill/waivers.json`).
+- **Landing visuals play on phones by request.** The kit holds everything still under 640px; `public/site/phone-motion.js` restarts the UI mocks there, and the diagrams use `"phoneLoop": true`. Both rest under reduced motion. Keep a visible plain-language label on every diagram icon at every width (`"cap": true` or `"kindCompact": "pill"`).
 - The app screens share the landing palette through the teal and slate overrides at the top of `app/globals.css`.
 
 ## Personas and demo login
