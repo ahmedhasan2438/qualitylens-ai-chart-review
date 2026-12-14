@@ -13,15 +13,18 @@ const NAV: Record<Role | "public", { href: string; label: string }[]> = {
   public: [
     { href: "/samples", label: "Sample charts" },
     { href: "/how-it-works", label: "How it works" },
+    { href: "/value-based-care", label: "Value-based care" },
   ],
   provider: [
     { href: "/dashboard", label: "Quality Dashboard" },
     { href: "/samples", label: "Sample charts" },
     { href: "/how-it-works", label: "How it works" },
+    { href: "/value-based-care", label: "Value-based care" },
   ],
   clinician: [
     { href: "/review", label: "Review Queue" },
     { href: "/how-it-works", label: "How it works" },
+    { href: "/value-based-care", label: "Value-based care" },
   ],
 };
 
@@ -53,7 +56,7 @@ export function AppHeader() {
           QualityLens
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {nav.map((n) => (
             <Link
               key={n.href}
@@ -120,7 +123,7 @@ export function AppHeader() {
           <ThemeToggle />
         </div>
       </div>
-      <nav aria-label="Main (mobile)" className="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-1.5 md:hidden dark:border-slate-800">
+      <nav aria-label="Main (mobile)" className="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-1.5 xl:hidden dark:border-slate-800">
         {nav.map((n) => (
           <Link
             key={n.href}

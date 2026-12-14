@@ -65,6 +65,7 @@ Chart (PDF / text)
 
 - **The model handles language, the rules handle compliance.** Recognizing that "recommended urine testing" is not a lab result is a language problem. Checking that a result falls in 2026 is a rule.
 - **Exact quotes only.** Every evidence item must appear verbatim in the chart, which is also what makes highlighting possible.
+- **New to value-based care?** `/value-based-care` explains it in plain language: an interactive map of everyone involved, one fictional patient's year, and a year-end savings calculator. The numbers are illustrative and the rules simplified (`lib/vbc.ts`, `lib/vbc-map.ts`).
 - **No API key needed.** The deployed demo uses a deterministic, simulated reviewer (`lib/ai/`, `lib/rules/`) as a stand-in for the LLM. The representative KED/EED prompts are in `lib/ai/prompts.ts` and shown on `/how-it-works`. They're illustrative, not production prompts.
 
 ### Test scenarios
@@ -113,7 +114,7 @@ Demo data lives in your browser's localStorage. Use the reset button in the head
 - Vitest · deployed on Vercel
 
 ```
-app/                 routes: dashboard, members, manage, submissions, review, how-it-works, samples
+app/                 routes: dashboard, members, manage, submissions, review, how-it-works, value-based-care, samples
 components/ui/       small UI primitives (Button, Card, Badge)
 components/qualitylens/  domain components: AI review panel, process flow, guided tour, header
 lib/ai/              simulated extraction, review orchestration, representative prompts

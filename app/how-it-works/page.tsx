@@ -221,6 +221,9 @@ export default function HowItWorksPage() {
         <LinkButton href="/samples" size="lg" variant="ghost">
           Sample charts
         </LinkButton>
+        <LinkButton href="/value-based-care" size="lg" variant="ghost">
+          Why care gaps matter
+        </LinkButton>
       </div>
     </div>
   );
