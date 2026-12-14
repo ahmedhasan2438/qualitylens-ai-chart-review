@@ -71,7 +71,7 @@ export function AppHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
           {hydrated && user ? (
             <>
               <label className="sr-only" htmlFor="role-switcher">
@@ -81,7 +81,7 @@ export function AppHeader() {
                 id="role-switcher"
                 value={user.role}
                 onChange={(e) => switchRole(e.target.value as Role)}
-                className="h-9 w-32 rounded-md border border-slate-300 bg-white px-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900"
+                className="h-9 w-32 min-w-0 shrink rounded-md border border-slate-300 bg-white px-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900"
               >
                 <option value="provider">
                   {DEMO_USERS.provider.name}: Provider
@@ -107,7 +107,7 @@ export function AppHeader() {
                 }}
                 aria-label="Sign out"
                 title="Sign out"
-                className="rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="shrink-0 rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 <LogOut className="size-4" />
               </button>
