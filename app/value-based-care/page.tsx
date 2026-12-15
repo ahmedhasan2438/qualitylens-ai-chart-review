@@ -1,333 +1,226 @@
-import { CareYear } from "@/components/qualitylens/care-year";
-import { EcosystemMap } from "@/components/qualitylens/ecosystem-map";
-import { SettleUp } from "@/components/qualitylens/settle-up";
 import { StartTourButton } from "@/components/qualitylens/tour";
 import { LinkButton } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { HEALTH_PLAN, PAYMENT_MODELS, TERMS, VBC_FACTS, WHO_GAINS } from "@/lib/vbc";
-import { FAIR_DEAL } from "@/lib/vbc-map";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  CircleDollarSign,
+  ClipboardCheck,
+  HandCoins,
+  HeartPulse,
+  Landmark,
+  Scissors,
+  Share2,
+  Stethoscope,
+  Syringe,
+  Target,
+  TestTube,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Value-based care explained · QualityLens",
-  description: "How value-based care works, from contract to payout, told through one patient's year.",
+  title: "What is value-based care? · QualityLens",
+  description: "Value-based care in two minutes: what it is, how doctors are paid, and what it means for payers.",
 };
 
-const SAME_WEEK = [
-  {
-    name: "Fee for service",
-    sub: "Each visit, test and procedure is paid for separately.",
-    days: [
-      ["Monday", "Maria's weight starts to climb. No one is watching for it."],
-      ["Thursday", "She is short of breath and goes to the emergency room."],
-      ["Friday", "She is admitted to the hospital for four days."],
-    ],
-    result: "Everyone who treated her is paid. No one was paid to prevent it.",
-  },
-  {
-    name: "Value-based care",
-    sub: "The care team is rewarded when patients stay well and costs stay under a target.",
-    days: [
-      ["Monday", "Her home scale sends the reading. A care manager calls her."],
-      ["Tuesday", "Dr. Lee adjusts her medicine over a video visit."],
-      ["Friday", "Her weight is back down. She is at home."],
-    ],
-    result: "The hospital stay never happens, and the team can share in what was saved.",
-  },
+const WAYS_TO_EARN: [LucideIcon, string, string][] = [
+  [HeartPulse, "Better results", "Extra pay when patients do well, such as fewer return trips to the hospital."],
+  [Syringe, "Goals met", "A bonus for specific goals, such as flu shots or yearly eye exams."],
+  [HandCoins, "Shared savings", "A share of the money saved when good care costs less than expected."],
 ];
 
-const FIT = [
-  ["An open gap", "The health plan has no record of Maria's eye exam this year."],
-  ["A chart", "Dr. Lee's office finds the exam report and submits it."],
-  ["AI review", "The AI quotes the lines that prove the exam was done, or says what is missing."],
-  ["A clinician's decision", "A clinician accepts or rejects the chart. Only an accepted chart closes the gap."],
-  ["The quality score", "The closed gap counts toward the goals that decide how savings are shared."],
+const PAYER_STEPS: [LucideIcon, string, string][] = [
+  [Target, "Set the goals", "Agree on quality goals and an expected cost for the year."],
+  [Share2, "Share the data", "Tell doctors about hospital stays and care their patients are missing."],
+  [ClipboardCheck, "Check the results", "Look for proof that the care happened, and what it cost."],
+  [HandCoins, "Share the savings", "If quality held up and costs came in lower, split the difference."],
 ];
 
-const CONTENTS = [
-  ["#everyone-h", "Who is involved"],
-  ["#year-h", "The year"],
-  ["#settle-h", "The math"],
-  ["#fit-h", "QualityLens"],
-  ["#models-h", "Ways to pay"],
-  ["#plan-h", "The health plan"],
-  ["#terms-h", "Terms"],
-];
-
-function Section({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
+function Bubble({ icon: Icon, label, tone = "plain" }: { icon: LucideIcon; label: string; tone?: "plain" | "strong" | "money" }) {
   return (
-    <section aria-labelledby={id}>
-      <div className="mb-8 max-w-2xl">
-        <h2 id={id} className="scroll-mt-32 text-2xl font-semibold tracking-tight text-balance md:text-3xl">
-          {title}
-        </h2>
-        {lead && <p className="mt-3 text-slate-600 dark:text-slate-300">{lead}</p>}
-      </div>
-      {children}
-    </section>
+    <span className="flex max-w-20 min-w-0 flex-1 flex-col items-center gap-2 text-center text-sm font-medium">
+      <span
+        className={cn(
+          "grid size-11 place-items-center rounded-full sm:size-14",
+          tone === "plain" && "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+          tone === "strong" && "bg-teal-800 text-white",
+          tone === "money" && "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
+        )}
+      >
+        <Icon className="size-6" aria-hidden />
+      </span>
+      {label}
+    </span>
   );
 }
 
+function Arrow() {
+  return <ArrowRight className="mt-3 size-4 shrink-0 sm:mt-4.5 sm:size-5 text-slate-500 dark:text-slate-400" aria-hidden />;
+}
+
+function Panel({ title, children, text }: { title: string; children: ReactNode; text: string }) {
+  return (
+    <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <h2 className="text-xl font-semibold">{title}</h2>
+      <div className="my-8 flex flex-1 items-start justify-center gap-1 sm:gap-3">{children}</div>
+      <p className="text-lg text-slate-700 dark:text-slate-300">{text}</p>
+    </div>
+  );
+}
+
+function Trend({ label, d, tip }: { label: string; d: string; tip: string }) {
+  return (
+    <figure className="w-full max-w-48">
+      <svg viewBox="0 0 160 90" className="w-full" aria-hidden fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 4V84H156" className="stroke-slate-300 dark:stroke-slate-700" strokeWidth="2" />
+        <path d={d} className="stroke-teal-700 dark:stroke-teal-400" />
+        <path d={tip} className="stroke-teal-700 dark:stroke-teal-400" />
+      </svg>
+      <figcaption className="mt-2 text-center font-medium">{label}</figcaption>
+    </figure>
+  );
+}
+
+const H2 = "text-2xl font-semibold tracking-tight text-balance md:text-4xl";
+
 export default function ValueBasedCarePage() {
   return (
-    <div className="vbc-page mx-auto w-full max-w-7xl space-y-20 px-4 py-10 md:space-y-28 md:py-14">
+    <div className="mx-auto w-full max-w-5xl space-y-20 px-4 py-10 md:space-y-28 md:py-16">
       <div className="space-y-10">
-        <header className="max-w-3xl">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-            Value-based care pays for keeping people well
-          </h1>
-          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-            Much of health care is paid by the visit. Value-based care ties payment to how patients do and what their care costs. To see
-            how it works, follow Maria. She is 68, has diabetes and heart failure, and is invented for this page.
+        <header className="max-w-2xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">What is value-based care?</h1>
+          <p className="mt-4 text-xl text-pretty text-slate-600 dark:text-slate-300">
+            It pays doctors for keeping people healthy, not for how many services they provide.
           </p>
-          <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5">
-            {CONTENTS.map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="inline-flex min-h-11 items-center font-medium text-teal-800 underline decoration-teal-700/40 underline-offset-4 hover:decoration-current dark:text-teal-300"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
         </header>
-
-        <section aria-labelledby="week-h">
-          <h2 id="week-h" className="mb-4 text-xl font-semibold">
-            The same week, paid two ways
-          </h2>
-          <div className="grid overflow-hidden rounded-2xl border border-slate-200 md:grid-cols-2 dark:border-slate-800">
-            {SAME_WEEK.map((w, i) => (
-              <div key={w.name} className={cn("flex flex-col p-5 sm:p-7", i ? "bg-teal-800 text-white" : "bg-white dark:bg-slate-900")}>
-                <h3 className="text-lg font-semibold">{w.name}</h3>
-                <p className={cn("mt-1", i ? "text-teal-50" : "text-slate-600 dark:text-slate-400")}>{w.sub}</p>
-                <dl className="my-6 space-y-4">
-                  {w.days.map(([day, text]) => (
-                    <div key={day} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3">
-                      <dt className={i ? "text-teal-100" : "text-slate-600 dark:text-slate-400"}>{day}</dt>
-                      <dd>{text}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className={cn("mt-auto border-t pt-4 font-medium", i ? "border-teal-600" : "border-slate-200 dark:border-slate-700")}>
-                  {w.result}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
-            Simplified to show the difference. Good teams do this under either system. Value-based care gives them a way to pay for it.
-          </p>
-        </section>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Panel title="The usual way" text="More services, more pay. This is called fee-for-service.">
+            <Bubble icon={Stethoscope} label="Visit" />
+            <Bubble icon={TestTube} label="Test" />
+            <Bubble icon={Scissors} label="Surgery" />
+            <Arrow />
+            <Bubble icon={CircleDollarSign} label="Paid" tone="money" />
+          </Panel>
+          <Panel title="Value-based care" text="Healthier patients, better pay.">
+            <Bubble icon={Stethoscope} label="Good care" />
+            <Arrow />
+            <Bubble icon={HeartPulse} label="Healthy patient" tone="strong" />
+            <Arrow />
+            <Bubble icon={CircleDollarSign} label="Rewarded" tone="money" />
+          </Panel>
+        </div>
       </div>
 
-      <Section
-        id="everyone-h"
-        title="Everyone involved, and what moves between them"
-        lead="No one can do this alone. Seven groups depend on each other, and four things pass between them: money, data, care and risk."
-      >
-        <EcosystemMap />
-      </Section>
+      <section aria-labelledby="earn-h">
+        <h2 id="earn-h" className={H2}>
+          Three ways doctors earn more
+        </h2>
+        <ul className="mt-8 grid gap-8 md:grid-cols-3">
+          {WAYS_TO_EARN.map(([Icon, title, text]) => (
+            <li key={title}>
+              <Icon className="size-7 text-teal-700 dark:text-teal-400" aria-hidden />
+              <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+              <p className="mt-1 text-pretty text-slate-600 dark:text-slate-300">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <Section
-        id="year-h"
-        title="One contract year, step by step"
-        lead="The care team looks after patients. The health plan sets the deal, shares the data and settles the money. Switch between them at any step."
-      >
-        <CareYear />
-      </Section>
-
-      <Section
-        id="settle-h"
-        title="Try the year-end math"
-        lead="The group starts the year with a $10 million target. Move the slider to see who gets paid, and who pays."
-      >
-        <SettleUp />
-        <p className="mt-5 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
-          Illustrative numbers. Differences under 2% of the target are treated as chance. Real contracts also cap gains and losses, and
-          Medicare requires a minimum quality score before a group shares in any savings.
+      <section aria-labelledby="savings-h">
+        <h2 id="savings-h" className={H2}>
+          How shared savings work
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
+          Doctors and hospitals team up to look after the same patients. This team is often called an accountable care organization, or ACO.
         </p>
-      </Section>
-
-      <Section
-        id="fit-h"
-        title="Where QualityLens fits"
-        lead="Care only counts toward quality goals when there is proof it happened. Finding and checking that proof is the part this prototype handles."
-      >
-        <ol className="grid gap-x-6 gap-y-5 md:grid-cols-5">
-          {FIT.map(([title, body], i) => {
-            const ours = i > 0 && i < 4;
-            return (
-              <li
-                key={title}
-                className={cn(
-                  "border-l-2 pl-4 md:border-t-2 md:border-l-0 md:pt-4 md:pl-0",
-                  ours ? "border-teal-700 dark:border-teal-500" : "border-slate-300 dark:border-slate-700",
-                )}
-              >
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-1 text-slate-600 dark:text-slate-300">{body}</p>
-                {ours && <p className="mt-2 text-sm font-medium text-teal-800 dark:text-teal-300">In QualityLens</p>}
-              </li>
-            );
-          })}
-        </ol>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <StartTourButton>Close a gap in the demo</StartTourButton>
-          <LinkButton href="/how-it-works" size="lg" variant="outline">
-            See how the review works <ArrowRight className="size-4" aria-hidden />
-          </LinkButton>
+        <div className="mt-8 grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 md:grid-cols-[1fr_auto_1fr] dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex justify-center gap-6">
+            <Trend label="Cost goes down" d="M14 14L50 26L84 50L112 56L144 74" tip="M134 75L144 74L139 65" />
+            <Trend label="Quality stays up" d="M14 52L50 46L84 42L112 28L144 16" tip="M134 15L144 16L139 25" />
+          </div>
+          <ArrowRight className="mx-auto size-7 rotate-90 text-slate-500 md:rotate-0 dark:text-slate-400" aria-hidden />
+          <div>
+            <p className="mb-5 text-center font-medium">The savings are shared</p>
+            <div className="flex items-start justify-center gap-1">
+              <Bubble icon={UsersRound} label="Care team" tone="strong" />
+              <ArrowRight className="mt-3 size-4 shrink-0 sm:mt-4.5 sm:size-5 rotate-180 text-slate-500 dark:text-slate-400" aria-hidden />
+              <Bubble icon={CircleDollarSign} label="Savings" tone="money" />
+              <Arrow />
+              <Bubble icon={Landmark} label="Payer" tone="strong" />
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <Section
-        id="models-h"
-        title="Five ways to pay, from least to most risk"
-        lead="Risk here means how much the care team stands to gain or lose on cost."
-      >
-        <ol className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-          {PAYMENT_MODELS.map((m, i) => (
-            <li
-              key={m.name}
-              className="grid grid-cols-2 gap-x-6 gap-y-3 py-5 md:grid-cols-[minmax(0,5fr)_minmax(0,2fr)_minmax(0,2fr)_7rem] md:items-center"
-            >
-              <div className="col-span-2 md:col-span-1">
-                <h3 className="font-semibold">{m.name}</h3>
-                <p className="text-slate-600 dark:text-slate-300">{m.how}</p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Why a plan picks it: {m.why}</p>
-              </div>
-              <p>
-                <span className="block text-sm text-slate-600 dark:text-slate-400">If care costs less</span>
-                {m.under}
-              </p>
-              <p>
-                <span className="block text-sm text-slate-600 dark:text-slate-400">If care costs more</span>
-                {m.over}
-              </p>
-              <div className="col-span-2 flex items-center gap-3 md:col-span-1 md:block">
-                <span className="text-sm text-slate-600 dark:text-slate-400">Risk {i + 1} of 5</span>
-                <span className="flex w-24 gap-1 md:mt-1.5" aria-hidden>
-                  {PAYMENT_MODELS.map((x, j) => (
-                    <span
-                      key={x.name}
-                      className={cn("h-2 flex-1 rounded-sm", j <= i ? "bg-teal-700 dark:bg-teal-500" : "bg-slate-200 dark:bg-slate-700")}
-                    />
-                  ))}
-                </span>
-              </div>
+      <section aria-labelledby="payer-h" className="rounded-3xl bg-teal-800 p-6 text-white sm:p-10 md:p-12">
+        <h2 id="payer-h" className={H2}>
+          What it means for payers
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-pretty text-teal-50">
+          A payer covers the cost of care. It can be a health plan, Medicare or an employer.
+        </p>
+        <dl className="mt-8 grid gap-6 border-y border-teal-600 py-6 md:grid-cols-2">
+          <div>
+            <dt className="text-teal-50">The usual way</dt>
+            <dd className="mt-1 text-xl font-medium text-pretty">Pay for each service, whether or not it helped.</dd>
+          </div>
+          <div>
+            <dt className="text-teal-50">Value-based care</dt>
+            <dd className="mt-1 text-xl font-medium text-pretty">Pay more when members stay healthy.</dd>
+          </div>
+        </dl>
+        <h3 className="mt-10 text-xl font-semibold">What the payer does</h3>
+        <ol className="mt-5 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          {PAYER_STEPS.map(([Icon, title, text], i) => (
+            <li key={title}>
+              <Icon className="size-7" aria-hidden />
+              <h4 className="mt-3 text-lg font-semibold">
+                {i + 1}. {title}
+              </h4>
+              <p className="mt-1 text-pretty text-teal-50">{text}</p>
             </li>
           ))}
         </ol>
-      </Section>
+        <p className="mt-10 flex items-start gap-3 text-lg font-medium text-pretty">
+          <BadgeCheck className="mt-0.5 size-6 shrink-0" aria-hidden />
+          The aim: healthier members, lower costs and better quality scores.
+        </p>
+      </section>
 
-      <Section id="gain-h" title="Who gains, and what can go wrong">
-        <div className="grid gap-8 md:grid-cols-3">
-          {WHO_GAINS.map((w) => (
-            <div key={w.who}>
-              <h3 className="text-lg font-semibold">{w.who}</h3>
-              <p className="mt-2 text-slate-700 dark:text-slate-300">{w.gain}</p>
-              <p className="mt-3 text-slate-600 dark:text-slate-400">
-                <span className="font-medium text-amber-900 dark:text-amber-300">Watch for: </span>
-                {w.risk}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="plan-h"
-        title="Inside the health plan"
-        lead="The plan comes out ahead only when real savings are larger than the care team's share plus the fees it paid. Here is who makes that work, and what they watch."
-      >
-        <h3 className="text-lg font-semibold">Four checks that keep the deal fair</h3>
-        <dl className="mt-4 mb-12 grid gap-x-8 gap-y-6 border-y border-slate-200 py-6 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800">
-          {FAIR_DEAL.map(([name, term, text]) => (
-            <div key={term}>
-              <dt className="font-medium">
-                {name}
-                <span className="block text-sm font-normal text-teal-800 dark:text-teal-300">{term}</span>
-              </dt>
-              <dd className="mt-1 text-slate-600 dark:text-slate-400">{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-          {(
-            [
-              ["Teams involved", HEALTH_PLAN.teams],
-              ["Numbers they watch", HEALTH_PLAN.measures],
-            ] as const
-          ).map(([title, rows]) => (
-            <div key={title}>
-              <h3 className="text-lg font-semibold">{title}</h3>
-              <dl className="mt-3 space-y-3">
-                {rows.map(([name, text]) => (
-                  <div key={name}>
-                    <dt className="font-medium">{name}</dt>
-                    <dd className="text-slate-600 dark:text-slate-400">{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-          <div>
-            <h3 className="text-lg font-semibold">Risks they manage</h3>
-            <ul className="mt-3 space-y-3 text-slate-700 dark:text-slate-300">
-              {HEALTH_PLAN.risks.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <section aria-labelledby="real-h" className="rounded-2xl bg-teal-800 p-6 text-white sm:p-10">
-        <h2 id="real-h" className="max-w-2xl text-2xl font-semibold tracking-tight text-balance md:text-3xl">
-          In Medicare&apos;s Shared Savings Program, 8 in 10 groups earned a payout
+      <section aria-labelledby="fit-h">
+        <h2 id="fit-h" className={H2}>
+          Where QualityLens fits
         </h2>
-        <dl className="mt-8 grid gap-6 sm:grid-cols-3">
-          {[
-            [String(VBC_FACTS.acos), "care groups measured in 2025"],
-            [VBC_FACTS.paid, `paid to the ${VBC_FACTS.earnedPct}% that earned it`],
-            [VBC_FACTS.medicareSaved, "saved by Medicare against its targets"],
-          ].map(([n, label]) => (
-            <div key={label} className="flex flex-col-reverse justify-end">
-              <dt className="text-teal-50">{label}</dt>
-              <dd className="text-4xl font-semibold tracking-tight">{n}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-8 text-teal-50">
-          See how CMS{" "}
-          <a className="font-medium text-white underline underline-offset-4" href={VBC_FACTS.cmsDefinition} target="_blank" rel="noreferrer">
-            defines value-based care
-          </a>
-          , read its{" "}
-          <a className="font-medium text-white underline underline-offset-4" href={VBC_FACTS.source} target="_blank" rel="noreferrer">
-            2025 results
-          </a>
-          , or read MedPAC&apos;s{" "}
-          <a className="font-medium text-white underline underline-offset-4" href={VBC_FACTS.howAcosWork} target="_blank" rel="noreferrer">
-            guide to how Medicare pays ACOs
+        <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
+          It helps with step 3, checking the results. AI looks for proof of care in a patient&apos;s chart, and a clinician makes the final
+          decision.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <StartTourButton>Try the demo</StartTourButton>
+          <LinkButton href="/how-it-works" size="lg" variant="outline">
+            See how it works <ArrowRight className="size-4" aria-hidden />
+          </LinkButton>
+        </div>
+        <p className="mt-12 text-sm text-slate-600 dark:text-slate-400">
+          Simplified for learning. Learn more from{" "}
+          <a className="underline underline-offset-4" href="https://aledade.com/what-is-value-based-care" target="_blank" rel="noreferrer">
+            Aledade&apos;s two-minute video
+          </a>{" "}
+          or{" "}
+          <a
+            className="underline underline-offset-4"
+            href="https://www.cms.gov/priorities/innovation/key-concepts/value-based-care"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Medicare&apos;s definition
           </a>
           .
         </p>
       </section>
-
-      <Section id="terms-h" title="Terms you will hear">
-        <dl className="grid gap-x-12 gap-y-5 md:grid-cols-2">
-          {TERMS.map(([term, text]) => (
-            <div key={term} className="grid gap-x-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
-              <dt className="font-semibold">{term}</dt>
-              <dd className="text-slate-600 dark:text-slate-300">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
     </div>
   );
 }
