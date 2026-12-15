@@ -1,10 +1,12 @@
+import { Flow, FlowToggle } from "@/components/qualitylens/flow";
 import { StartTourButton } from "@/components/qualitylens/tour";
 import { LinkButton } from "@/components/ui/button";
+import { PAYER_FLOW, SAVINGS_FLOW, USUAL_FLOW, VALUE_FLOW } from "@/lib/flow-motion";
 import { cn } from "@/lib/utils";
 import {
   ArrowRight,
   BadgeCheck,
-  CircleDollarSign,
+  Check,
   ClipboardCheck,
   HandCoins,
   HeartPulse,
@@ -26,10 +28,10 @@ export const metadata: Metadata = {
   description: "Value-based care in two minutes: what it is, how doctors are paid, and what it means for payers.",
 };
 
-const WAYS_TO_EARN: [LucideIcon, string, string][] = [
-  [HeartPulse, "Better results", "Extra pay when patients do well, such as fewer return trips to the hospital."],
-  [Syringe, "Goals met", "A bonus for specific goals, such as flu shots or yearly eye exams."],
-  [HandCoins, "Shared savings", "A share of the money saved when good care costs less than expected."],
+const WAYS_TO_EARN: [LucideIcon, string, string, string][] = [
+  [HeartPulse, "Better results", "Extra pay when patients do well, such as fewer return trips to the hospital.", "bg-emerald-700 text-white"],
+  [Syringe, "Goals met", "A bonus for specific goals, such as flu shots or yearly eye exams.", "bg-sky-700 text-white"],
+  [HandCoins, "Shared savings", "A share of the money saved when good care costs less than expected.", "bg-amber-400 text-amber-950"],
 ];
 
 const PAYER_STEPS: [LucideIcon, string, string][] = [
@@ -39,48 +41,129 @@ const PAYER_STEPS: [LucideIcon, string, string][] = [
   [HandCoins, "Share the savings", "If quality held up and costs came in lower, split the difference."],
 ];
 
-function Bubble({ icon: Icon, label, tone = "plain" }: { icon: LucideIcon; label: string; tone?: "plain" | "strong" | "money" }) {
+/* Colors keep one meaning down the page: orange is services, teal is health, gold is money, blue is quality goals. */
+const CENTER = { transformBox: "fill-box", transformOrigin: "center" } as const;
+const LABEL = "fill-slate-900 text-[15px] font-medium dark:fill-white";
+const TRACK = "fill-none stroke-slate-900/45 dark:stroke-white/50";
+
+function Node({ icon: Icon, x, y, r = 27, className, part }: { icon: LucideIcon; x: number; y: number; r?: number; className: string; part?: string }) {
+  const size = r * 0.95;
   return (
-    <span className="flex max-w-20 min-w-0 flex-1 flex-col items-center gap-2 text-center text-sm font-medium">
-      <span
-        className={cn(
-          "grid size-11 place-items-center rounded-full sm:size-14",
-          tone === "plain" && "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
-          tone === "strong" && "bg-teal-800 text-white",
-          tone === "money" && "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-        )}
-      >
-        <Icon className="size-6" aria-hidden />
-      </span>
-      {label}
-    </span>
+    <g data-flow={part} style={CENTER} className={className}>
+      <circle cx={x} cy={y} r={r} fill="currentColor" />
+      <Icon x={x - size / 2} y={y - size / 2} width={size} height={size} className="stroke-(--on)" aria-hidden />
+    </g>
   );
 }
 
-function Arrow() {
-  return <ArrowRight className="mt-3 size-4 shrink-0 sm:mt-4.5 sm:size-5 text-slate-500 dark:text-slate-400" aria-hidden />;
+function Coin({ x, y, r = 15, part }: { x: number; y: number; r?: number; part?: string }) {
+  return (
+    <g data-flow={part} style={CENTER}>
+      <circle cx={x} cy={y} r={r} className="fill-amber-400 stroke-amber-700" strokeWidth="1.5" />
+      <text x={x} y={y + r * 0.37} textAnchor="middle" fontSize={r * 1.1} className="fill-amber-950 font-semibold">
+        $
+      </text>
+    </g>
+  );
 }
 
-function Panel({ title, children, text }: { title: string; children: ReactNode; text: string }) {
+const ORANGE = "text-orange-700 [--on:white]";
+const TEAL = "text-teal-800 [--on:white] dark:text-teal-300 dark:[--on:var(--color-teal-950)]";
+const GREEN = "text-emerald-700 [--on:white] dark:text-emerald-300 dark:[--on:var(--color-emerald-950)]";
+
+function UsualPicture() {
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <div className="my-8 flex flex-1 items-start justify-center gap-1 sm:gap-3">{children}</div>
-      <p className="text-lg text-slate-700 dark:text-slate-300">{text}</p>
+    <svg viewBox="0 0 300 176" className="mx-auto w-full max-w-96" role="img" aria-label="A visit, a test and a surgery each add another payment.">
+      <rect x="8" y="116" width="284" height="52" rx="26" className="fill-white/70 dark:fill-black/30" />
+      {(
+        [
+          [50, Stethoscope, "Visit"],
+          [150, TestTube, "Test"],
+          [250, Scissors, "Surgery"],
+        ] as const
+      ).map(([x, Icon, label], i) => (
+        <g key={label}>
+          <Node icon={Icon} x={x} y={30} className={ORANGE} />
+          <text x={x} y="77" textAnchor="middle" className={LABEL}>
+            {label}
+          </text>
+          <path d={`M${x} 88V112`} className={TRACK} strokeWidth="2" strokeDasharray="4 4" />
+          {i > 0 && (
+            <text x={x - 50} y="148" textAnchor="middle" className="fill-slate-900 text-[18px] font-medium dark:fill-white">
+              +
+            </text>
+          )}
+          <Coin x={x} y={142} part={`coin-${i + 1}`} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function ValuePicture() {
+  return (
+    <svg
+      viewBox="0 0 300 176"
+      className="mx-auto w-full max-w-96"
+      role="img"
+      aria-label="Good care leads to a healthy patient, which earns a reward that goes back to the care team."
+    >
+      <path d="M72 46H111M189 46H228" className={TRACK} strokeWidth="2" strokeDasharray="4 4" />
+      <path d="M258 116Q150 194 42 116M42 127V116L53 117" className={TRACK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle data-flow="care" cx="72" cy="46" r="6" className="fill-teal-800 opacity-0 dark:fill-teal-200" />
+      <circle data-flow="result" cx="189" cy="46" r="6" className="fill-emerald-700 opacity-0 dark:fill-emerald-200" />
+      <Node icon={Stethoscope} x={42} y={46} className={TEAL} />
+      <Node icon={HeartPulse} x={150} y={46} r={36} className="text-teal-50 [--on:var(--color-teal-800)] dark:text-teal-950 dark:[--on:var(--color-teal-200)]" />
+      <Node icon={HeartPulse} x={150} y={46} r={36} className={GREEN} part="heart" />
+      <circle cx="258" cy="46" r="27" className="fill-white/70 dark:fill-black/30" />
+      <Coin x={258} y={46} r={27} part="reward" />
+      {(
+        [
+          [42, "Good care"],
+          [150, "Healthy patient"],
+          [258, "Reward"],
+        ] as const
+      ).map(([x, label]) => (
+        <text key={label} x={x} y="103" textAnchor="middle" className={LABEL}>
+          {label}
+        </text>
+      ))}
+      <g data-flow="back-x" className="opacity-0">
+        <g data-flow="back-y">
+          <Coin x={258} y={116} r={12} />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+function Panel({ title, children, text, className }: { title: string; children: ReactNode; text: ReactNode; className: string }) {
+  return (
+    <div className={cn("flex flex-col rounded-3xl p-4 pt-6 sm:p-8", className)}>
+      <h2 className="text-2xl font-semibold">{title}</h2>
+      <div className="my-7">{children}</div>
+      <p className="mt-auto text-lg text-slate-800 dark:text-slate-100">{text}</p>
     </div>
   );
 }
 
-function Trend({ label, d, tip }: { label: string; d: string; tip: string }) {
+const AXIS = "fill-none stroke-slate-900/50 dark:stroke-white/50";
+
+function SavingsStep({ label, children, sign }: { label: string; children: ReactNode; sign?: string }) {
   return (
-    <figure className="w-full max-w-48">
-      <svg viewBox="0 0 160 90" className="w-full" aria-hidden fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 4V84H156" className="stroke-slate-300 dark:stroke-slate-700" strokeWidth="2" />
-        <path d={d} className="stroke-teal-700 dark:stroke-teal-400" />
-        <path d={tip} className="stroke-teal-700 dark:stroke-teal-400" />
-      </svg>
-      <figcaption className="mt-2 text-center font-medium">{label}</figcaption>
-    </figure>
+    <>
+      {sign && (
+        <span className="text-center text-4xl font-medium" aria-hidden>
+          {sign}
+        </span>
+      )}
+      <figure className="mx-auto w-full max-w-60">
+        <svg viewBox="0 0 200 120" className="w-full" aria-hidden>
+          {children}
+        </svg>
+        <figcaption className="mt-3 text-center text-lg font-medium">{label}</figcaption>
+      </figure>
+    </>
   );
 }
 
@@ -90,26 +173,27 @@ export default function ValueBasedCarePage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-20 px-4 py-10 md:space-y-28 md:py-16">
       <div className="space-y-10">
-        <header className="max-w-2xl">
-          <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">What is value-based care?</h1>
-          <p className="mt-4 text-xl text-pretty text-slate-600 dark:text-slate-300">
+        <header>
+          <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-6xl">What is value-based care?</h1>
+          <p className="mt-4 max-w-2xl text-xl text-pretty text-slate-600 dark:text-slate-300">
             It pays doctors for keeping people healthy, not for how many services they provide.
           </p>
+          <FlowToggle className="mt-5" />
         </header>
         <div className="grid gap-4 md:grid-cols-2">
-          <Panel title="The usual way" text="More services, more pay. This is called fee-for-service.">
-            <Bubble icon={Stethoscope} label="Visit" />
-            <Bubble icon={TestTube} label="Test" />
-            <Bubble icon={Scissors} label="Surgery" />
-            <Arrow />
-            <Bubble icon={CircleDollarSign} label="Paid" tone="money" />
+          <Panel
+            title="The usual way"
+            text="More services, more pay. This is called fee-for-service."
+            className="bg-orange-200 dark:bg-orange-900"
+          >
+            <Flow tracks={USUAL_FLOW} duration={5000}>
+              <UsualPicture />
+            </Flow>
           </Panel>
-          <Panel title="Value-based care" text="Healthier patients, better pay.">
-            <Bubble icon={Stethoscope} label="Good care" />
-            <Arrow />
-            <Bubble icon={HeartPulse} label="Healthy patient" tone="strong" />
-            <Arrow />
-            <Bubble icon={CircleDollarSign} label="Rewarded" tone="money" />
+          <Panel title="Value-based care" text="Healthier patients, better pay." className="bg-teal-200 dark:bg-teal-900">
+            <Flow tracks={VALUE_FLOW} duration={6000}>
+              <ValuePicture />
+            </Flow>
           </Panel>
         </div>
       </div>
@@ -119,10 +203,12 @@ export default function ValueBasedCarePage() {
           Three ways doctors earn more
         </h2>
         <ul className="mt-8 grid gap-8 md:grid-cols-3">
-          {WAYS_TO_EARN.map(([Icon, title, text]) => (
+          {WAYS_TO_EARN.map(([Icon, title, text, color]) => (
             <li key={title}>
-              <Icon className="size-7 text-teal-700 dark:text-teal-400" aria-hidden />
-              <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+              <span className={cn("grid size-16 place-items-center rounded-full", color)}>
+                <Icon className="size-8" aria-hidden />
+              </span>
+              <h3 className="mt-4 text-xl font-semibold">{title}</h3>
               <p className="mt-1 text-pretty text-slate-600 dark:text-slate-300">{text}</p>
             </li>
           ))}
@@ -136,23 +222,67 @@ export default function ValueBasedCarePage() {
         <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
           Doctors and hospitals team up to look after the same patients. This team is often called an accountable care organization, or ACO.
         </p>
-        <div className="mt-8 grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 md:grid-cols-[1fr_auto_1fr] dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex justify-center gap-6">
-            <Trend label="Cost goes down" d="M14 14L50 26L84 50L112 56L144 74" tip="M134 75L144 74L139 65" />
-            <Trend label="Quality stays up" d="M14 52L50 46L84 42L112 28L144 16" tip="M134 15L144 16L139 25" />
-          </div>
-          <ArrowRight className="mx-auto size-7 rotate-90 text-slate-500 md:rotate-0 dark:text-slate-400" aria-hidden />
-          <div>
-            <p className="mb-5 text-center font-medium">The savings are shared</p>
-            <div className="flex items-start justify-center gap-1">
-              <Bubble icon={UsersRound} label="Care team" tone="strong" />
-              <ArrowRight className="mt-3 size-4 shrink-0 sm:mt-4.5 sm:size-5 rotate-180 text-slate-500 dark:text-slate-400" aria-hidden />
-              <Bubble icon={CircleDollarSign} label="Savings" tone="money" />
-              <Arrow />
-              <Bubble icon={Landmark} label="Payer" tone="strong" />
-            </div>
-          </div>
-        </div>
+        <Flow
+          tracks={SAVINGS_FLOW}
+          duration={7000}
+          className="mt-8 grid items-center gap-5 rounded-3xl bg-amber-200 px-5 py-8 sm:px-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:py-12 dark:bg-[#4a3a05]"
+        >
+          <SavingsStep label="Cost goes down">
+            <g data-flow="gap" style={CENTER}>
+              <path d="M14 30L70 38L120 62L186 88V30Z" className="fill-amber-400 dark:fill-amber-700" />
+              <text x="152" y="54" textAnchor="middle" className="fill-slate-900 text-[15px] font-semibold dark:fill-white">
+                Saved
+              </text>
+            </g>
+            <path d="M14 30H186" className={AXIS} strokeWidth="2.5" strokeDasharray="5 5" />
+            <text x="186" y="20" textAnchor="end" className={LABEL}>
+              Expected cost
+            </text>
+            <path
+              data-flow="cost"
+              d="M14 30L70 38L120 62L186 88"
+              pathLength={1}
+              strokeDasharray="1"
+              className="fill-none stroke-orange-700 dark:stroke-orange-300"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+            <path d="M6 10V112H194" className={AXIS} strokeWidth="2" />
+          </SavingsStep>
+          <SavingsStep label="Quality stays up" sign="+">
+            <path d="M6 10V112H194" className={AXIS} strokeWidth="2" />
+            <path
+              data-flow="quality"
+              d="M14 88L64 80L112 58L164 34"
+              pathLength={1}
+              strokeDasharray="1"
+              className="fill-none stroke-sky-700 dark:stroke-sky-300"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+            <Node icon={Check} x={170} y={32} r={18} className="text-sky-700 [--on:white] dark:text-sky-300 dark:[--on:var(--color-sky-950)]" part="check" />
+          </SavingsStep>
+          <SavingsStep label="Savings are shared" sign="=">
+            <path d="M62 48H138" className={AXIS} strokeWidth="2" strokeDasharray="4 4" />
+            <g data-flow="to-team" className="opacity-0">
+              <Coin x={100} y={48} r={12} />
+            </g>
+            <g data-flow="to-payer" className="opacity-0">
+              <Coin x={100} y={48} r={12} />
+            </g>
+            <Coin x={100} y={48} r={18} />
+            <Node icon={UsersRound} x={34} y={48} r={28} className={TEAL} />
+            <Node icon={Landmark} x={166} y={48} r={28} className={TEAL} />
+            <Coin x={56} y={26} r={11} part="team-coin" />
+            <Coin x={188} y={26} r={11} part="payer-coin" />
+            <text x="36" y="99" textAnchor="middle" className={LABEL}>
+              Care team
+            </text>
+            <text x="166" y="99" textAnchor="middle" className={LABEL}>
+              Payer
+            </text>
+          </SavingsStep>
+        </Flow>
       </section>
 
       <section aria-labelledby="payer-h" className="rounded-3xl bg-teal-800 p-6 text-white sm:p-10 md:p-12">
@@ -173,17 +303,32 @@ export default function ValueBasedCarePage() {
           </div>
         </dl>
         <h3 className="mt-10 text-xl font-semibold">What the payer does</h3>
-        <ol className="mt-5 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-          {PAYER_STEPS.map(([Icon, title, text], i) => (
-            <li key={title}>
-              <Icon className="size-7" aria-hidden />
-              <h4 className="mt-3 text-lg font-semibold">
-                {i + 1}. {title}
-              </h4>
-              <p className="mt-1 text-pretty text-teal-50">{text}</p>
-            </li>
-          ))}
-        </ol>
+        <Flow tracks={PAYER_FLOW} duration={8000}>
+          <ol className="mt-6 grid lg:grid-cols-4">
+            {PAYER_STEPS.map(([Icon, title, text], i) => (
+              <li key={title} className="relative flex gap-5 pb-8 last:pb-0 lg:block lg:pr-6 lg:pb-0">
+                {i < PAYER_STEPS.length - 1 && (
+                  <span
+                    className="absolute top-16 bottom-0 left-8 w-1 -translate-x-1/2 bg-teal-600 lg:top-8 lg:right-0 lg:bottom-auto lg:left-16 lg:h-1 lg:w-auto lg:translate-x-0 lg:-translate-y-1/2"
+                    aria-hidden
+                  >
+                    <span data-flow={`line-${i + 1}`} className="block size-full origin-top-left bg-amber-400" />
+                  </span>
+                )}
+                <span className="relative grid size-16 shrink-0 place-items-center rounded-full bg-teal-100 text-teal-950">
+                  <span data-flow={`step-${i + 1}`} className="absolute inset-0 rounded-full bg-amber-400" />
+                  <Icon className="relative size-8" aria-hidden />
+                </span>
+                <div>
+                  <h4 className="text-xl font-semibold lg:mt-5">
+                    {i + 1}. {title}
+                  </h4>
+                  <p className="mt-1 text-pretty text-teal-50">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Flow>
         <p className="mt-10 flex items-start gap-3 text-lg font-medium text-pretty">
           <BadgeCheck className="mt-0.5 size-6 shrink-0" aria-hidden />
           The aim: healthier members, lower costs and better quality scores.
