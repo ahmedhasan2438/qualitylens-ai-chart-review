@@ -79,8 +79,10 @@
   .hero--split .hero__grid { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-6); }
   .hero--split .hero__media { grid-row: 1 / 3; }
   .hero--split .story-card { align-self: end; }
-  /* a short or narrow laptop: the hero grows past the screen rather than overlap the buttons */
-  main > .hero--split { height: auto; min-height: 100svh; display: grid; grid-template-rows: 1fr; }
+}
+/* a short laptop, a phone on its side: the hero grows past the screen rather than overlap its buttons or the next section */
+@media (min-width: 640px) {
+  main > .hero--split { height: auto; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
 }
 .story-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-5); align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .story-card__pic { position: relative; display: block; border-radius: var(--r-md, 10px); overflow: hidden; box-shadow: 0 0 0 1px #1f30381f; }
@@ -96,12 +98,18 @@
 @media (max-width: 639px) { .story-card { grid-template-columns: 132px minmax(0, 1fr); gap: var(--s-4); } }
 .story-dialog { width: min(1040px, calc(100vw - 32px), calc((100svh - 260px) * 1.78)); min-width: min(100vw - 32px, 560px); max-height: calc(100svh - 32px); margin: auto; padding: var(--s-5); border: 0; border-radius: var(--r-lg); background: var(--p-bg); color: var(--p-ink); overflow: auto; overscroll-behavior: contain; }
 .story-dialog::backdrop { background: #1f3038cc; }
-.story-dialog__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4); }
+.story-dialog__head { position: sticky; top: calc(var(--s-5) * -1); z-index: 1; margin-top: calc(var(--s-5) * -1); padding-top: var(--s-5); padding-bottom: var(--s-4); background: var(--p-bg); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
 .story-dialog h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }
 .story-dialog__close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -10px -6px 0; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
 .story-dialog__close:hover { background: var(--p-surface); }
 .story-dialog__note { margin-top: var(--s-4); }
-@media (max-width: 639px) { .story-dialog { padding: var(--s-4); } }
+@media (max-width: 639px) { .story-dialog { padding: var(--s-4); } .story-dialog__head { top: calc(var(--s-4) * -1); margin-top: calc(var(--s-4) * -1); padding-top: var(--s-4); } }
+/* a phone on its side: the whole picture and the close button on one screen, the note and transcript below */
+@media (max-height: 500px) {
+  .story-dialog { width: min(100vw - 24px, (100svh - 84px) * 1.78 + 32px); min-width: 0; max-height: calc(100svh - 12px); padding: var(--s-4); }
+  .story-dialog__head { top: calc(var(--s-4) * -1); margin-top: calc(var(--s-4) * -1); padding-block: 6px; }
+  .story-dialog h2 { font-size: 17px; }
+}
 /* background half: its own teal opening band and its own ground, so it never reads as part of the workflow */
 #principle .endcta { margin-top: var(--s-6); }
 main > .chap { display: block; height: auto; min-height: 0; margin-top: var(--s-9); padding-block: var(--s-9); background: #0c5d67; color: #fff; }
