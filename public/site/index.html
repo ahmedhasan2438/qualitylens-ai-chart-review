@@ -93,8 +93,8 @@
 .story-card__text small { font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
 .story-card:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 6px; border-radius: 6px; }
 @media (hover: hover) { .story-card:hover b { text-decoration: underline; text-underline-offset: 4px; } }
-/* computers: larger by request; the second size keeps it on the first screen of a short or narrow laptop */
-@media (min-width: 1024px) {
+/* computers and tablets: larger by request; the second size keeps it on the first screen of a short or narrow laptop */
+@media (min-width: 1024px), (min-width: 640px) and (min-height: 501px) {
   .story-card { grid-template-columns: 264px minmax(0, 1fr); }
   .story-card__text { gap: var(--s-2); }
   .story-card__text b { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; }
@@ -110,7 +110,16 @@
   .story-card__pic span { left: 8px; bottom: 8px; width: 36px; height: 36px; }
 }
 @media (max-width: 1023px) { .story-card { margin-top: var(--s-5); } }
-@media (max-width: 639px) { .story-card { grid-template-columns: 132px minmax(0, 1fr); gap: var(--s-4); } }
+/* phones: the whole poster at full width with the words under it, by request; the button sits in the poster's empty corner */
+@media (max-width: 639px) {
+  .story-card { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); }
+  .story-card__pic { border-radius: var(--r-lg); }
+  .story-card__pic img { transform: none; }
+  .story-card__pic span { left: 6.25%; bottom: 9%; width: 48px; height: 48px; border-radius: 10px; }
+  .story-card__pic svg { width: 18px; height: 18px; }
+  .story-card__text b { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; }
+  .story-card__text small { font-size: var(--t-body); line-height: 1.5; }
+}
 .story-dialog { width: min(1040px, calc(100vw - 32px), calc((100svh - 260px) * 1.78)); min-width: min(100vw - 32px, 560px); max-height: calc(100svh - 32px); margin: auto; padding: var(--s-5); border: 0; border-radius: var(--r-lg); background: var(--p-bg); color: var(--p-ink); overflow: auto; overscroll-behavior: contain; }
 .story-dialog::backdrop { background: #1f3038cc; }
 .story-dialog__head { position: sticky; top: calc(var(--s-5) * -1); z-index: 1; margin-top: calc(var(--s-5) * -1); padding-top: var(--s-5); padding-bottom: var(--s-4); background: var(--p-bg); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
