@@ -50,7 +50,6 @@
 <link rel="modulepreload" href="/site/assets/moments/moments.js">
 <link rel="modulepreload" href="/site/assets/moments/lib.js">
 <link rel="modulepreload" href="/site/assets/moments/word-highlight/moment.js">
-<link rel="modulepreload" href="/site/assets/moments/liquid-type/moment.js">
 <style>
 /* page CSS: inside visuals only */
 .hero__media > .stage { position: absolute; inset: 0; }
@@ -134,6 +133,9 @@
   .story-dialog__head { top: calc(var(--s-4) * -1); margin-top: calc(var(--s-4) * -1); padding-block: 6px; }
   .story-dialog h2 { font-size: 17px; }
 }
+/* the page ends on the footer links alone, by request: no closing section, so it is only as tall as they are */
+footer.closing { height: auto; min-height: 0; padding-top: var(--s-8); }
+footer.closing > .wrap { display: block; height: auto; }
 /* background half: its own teal opening band and its own ground, so it never reads as part of the workflow */
 #principle .endcta { margin-top: var(--s-6); }
 main > .chap { display: block; height: auto; min-height: 0; margin-top: var(--s-9); padding-block: var(--s-9); background: #0c5d67; color: #fff; }
@@ -227,9 +229,9 @@ main > .learn { background: #e3ecee; }
 </head>
 <body>
 <!-- type: software (an AI chart review app; a portfolio prototype of it)
-deal: hero split, nav nav-centre, close close-word, footer footer-columns, rhythm space, buttons solid, mark stack, grounds none (lit frames only)
+deal: hero split, nav nav-centre, no close (by request), footer footer-columns, rhythm space, buttons solid, mark stack, grounds none (lit frames only)
 palette cool-white-slate (Frost and slate): a clinical off-white ground and a teal accent, the colours of exam rooms and lab reports; type geist
-moments: word-highlight on #principle (the statement section), liquid-type on the close's name -->
+moments: word-highlight on #principle (the statement section) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -256,7 +258,7 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Working prototype with 8 test charts</p>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Prototype: 2 personas, 8 test charts, 2 minutes</p>
         <h1 id="hero-h">AI chart review for HEDIS care gaps</h1>
         <p class="hero__lead">A provider submits a chart for an open KED or EED gap. The AI quotes the evidence and checks the measure rules, then a clinician accepts or rejects it.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/login?tour=accept">Start the guided demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/how-it-works">See how it works</a></div>
@@ -521,15 +523,8 @@ moments: word-highlight on #principle (the statement section), liquid-type on th
   </section>
 </main>
 
-<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
+<footer class="footer closing">
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Try the full review loop</h2><p class="t-lead">Two personas, eight test charts, about two minutes.</p></div>
-        <a class="btn btn--primary" href="/login?tour=accept">Start the guided demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word mo-lt__type" data-moment="liquid-type" aria-hidden="true">QualityLens</p>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
