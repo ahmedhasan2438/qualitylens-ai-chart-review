@@ -4,7 +4,7 @@ import { useDemo, useHydrated } from "@/lib/store";
 import { DEMO_USERS } from "@/lib/seed";
 import type { Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Activity, LogOut, RotateCcw } from "lucide-react";
+import { LogOut, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
@@ -49,10 +49,13 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span className="grid size-7 place-items-center rounded-md bg-teal-700 text-white">
-            <Activity className="size-4" aria-hidden />
-          </span>
+        {/* The same mark and name style as the landing page's nav (public/site/index.html, .nav__logo). */}
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-xl leading-none font-medium tracking-[-0.02em] sm:text-[22px]">
+          <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0 text-teal-700 sm:size-[22px] dark:text-teal-400" aria-hidden>
+            <rect x="2" y="2.5" width="20" height="5.5" rx="2.75" />
+            <rect x="2" y="9.25" width="14" height="5.5" rx="2.75" />
+            <rect x="2" y="16" width="8" height="5.5" rx="2.75" />
+          </svg>
           QualityLens
         </Link>
 
