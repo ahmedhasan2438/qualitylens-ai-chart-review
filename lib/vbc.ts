@@ -202,3 +202,43 @@ export const GLOSSARY: [string, string][] = [
   ["Star Ratings", "CMS quality ratings for Medicare health and drug plans."],
   ["Value-based care (VBC)", "Paying for quality and results, not the number of services."],
 ];
+
+/** What the narrator says in the video, scene by scene. */
+export const TRANSCRIPT = [
+  {
+    title: "The evolution of healthcare payment",
+    text: "For many years, healthcare in the United States has largely operated under a Fee-for-Service model, where providers are paid for individual services delivered. But the healthcare industry is changing. The focus is increasingly shifting from the volume of services to the value and quality of care."
+  },
+  {
+    title: "Fee-for-Service and Value-Based Care",
+    text: "In a traditional Fee-for-Service model, reimbursement is primarily tied to the number and type of services provided. In Value-Based Care, payment arrangements increasingly consider quality, efficiency, care coordination, and patient outcomes."
+  },
+  {
+    title: "The three key participants",
+    text: "Value-Based Care brings together three important participants: health plans, healthcare providers, and members or patients. Each plays a different role in supporting quality care and achieving shared healthcare objectives."
+  },
+  {
+    title: "How value-based payment models work",
+    text: "Value-Based Care is supported by different payment arrangements that connect reimbursement to healthcare performance and financial accountability. These arrangements can range from quality incentives and shared savings to models that include greater financial risk."
+  },
+  {
+    title: "Medicare Advantage, ACOs and MSSP",
+    text: "Value-Based Care operates through different programs and arrangements across the healthcare system. Medicare Advantage plans work with provider networks and quality programs. Accountable Care Organizations, or ACOs, bring healthcare providers together to coordinate care and take responsibility for the quality and cost of care for assigned populations."
+  },
+  {
+    title: "Population health, attribution and risk adjustment",
+    text: "To manage populations effectively, healthcare organizations need to understand which patients they are responsible for and the healthcare needs of those populations. Patient attribution helps connect members to providers or organizations for performance measurement. Risk adjustment helps account for differences in patient health status and expected healthcare needs."
+  },
+  {
+    title: "HEDIS and quality measurement",
+    text: "Measuring quality is essential to Value-Based Care. HEDIS, the Healthcare Effectiveness Data and Information Set, is one widely used framework for evaluating healthcare quality. Measures examine areas such as preventive care, screenings, chronic disease management, and appropriate healthcare services."
+  },
+  {
+    title: "Care gaps, Star Ratings and outcomes",
+    text: "Identifying and addressing care gaps helps providers focus on opportunities for preventive care and improved care coordination. In Medicare Advantage, quality performance is also evaluated through the Medicare Star Ratings program, which measures several dimensions of plan performance and member experience."
+  },
+  {
+    title: "The bigger picture",
+    text: "Ultimately, Value-Based Care is about aligning healthcare delivery and payment around what matters most: delivering appropriate, high-quality care, improving patient outcomes, and building a more sustainable healthcare system."
+  }
+];

@@ -124,6 +124,12 @@
   .story-card__text small { font-size: var(--t-body); line-height: 1.5; }
 }
 .story-dialog { width: min(1040px, calc(100vw - 32px), calc((100svh - 260px) * 1.78)); min-width: min(100vw - 32px, 560px); max-height: calc(100svh - 32px); margin: auto; padding: var(--s-5); border: 0; border-radius: var(--r-lg); background: var(--p-bg); color: var(--p-ink); overflow: auto; overscroll-behavior: contain; }
+.vb__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7, 48px); }
+.vb__more .story-card { flex: 0 1 600px; margin-top: 0; }
+.vb__more .story-card__pic img { transform: none; }
+.story__cue { min-height: 3.4em; margin-top: var(--s-3); display: grid; place-items: center; text-align: center; text-wrap: balance; font-weight: 500; line-height: 1.4; }
+.story__cue[hidden] { display: none; }
+.story-dialog__note a { color: inherit; text-underline-offset: 4px; }
 .story-dialog::backdrop { background: #1f3038cc; }
 .story-dialog__head { position: sticky; top: calc(var(--s-5) * -1); z-index: 1; margin-top: calc(var(--s-5) * -1); padding-top: var(--s-5); padding-bottom: var(--s-4); background: var(--p-bg); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
 .story-dialog h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }
@@ -178,7 +184,7 @@ main > .learn { background: #e3ecee; }
 .vb .track { fill: none; stroke: var(--ink); stroke-opacity: .45; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .vb .dash { stroke-dasharray: 4 4; stroke-linecap: butt; }
 .vb .ic-l { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.vb__more { margin-top: var(--s-5); }
+.vb__more { margin-top: var(--s-6); }
 @media (prefers-reduced-motion: no-preference) {
   .vb.is-live .drop { animation: vb-drop 600ms cubic-bezier(0.23, 1, 0.32, 1) both; }
   .vb.is-live .pop { animation: vb-pop 450ms cubic-bezier(0.23, 1, 0.32, 1) both; transform-box: fill-box; transform-origin: center; }
@@ -267,7 +273,7 @@ moments: word-highlight on #principle (the statement section) -->
         <p class="hero__lead">A provider submits a chart for an open KED or EED gap. The AI quotes the evidence and checks the measure rules, then a clinician accepts or rejects it.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/login?tour=accept">Start the guided demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/how-it-works">See how it works</a></div>
       </div>
-      <button class="story-card span-5" type="button" data-story-open aria-haspopup="dialog">
+      <button class="story-card span-5" type="button" data-story-open="care-gap-film" aria-haspopup="dialog">
         <span class="story-card__pic"><img src="/site/video/poster.webp" alt="" width="1440" height="810"><span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
         <span class="story-card__text"><b>How John's care gap gets closed</b><small>Watch the 2-minute animated story. An eye exam report is found, checked and accepted.</small></span>
       </button>
@@ -499,7 +505,13 @@ moments: word-highlight on #principle (the statement section) -->
         <div class="vb__card vb__card--old"><h3>The usual way</h3><svg viewBox="0 0 300 172" role="img" aria-label="A visit, a test and a surgery each add another payment."><rect x="8" y="116" width="284" height="52" rx="26" fill="#fff" fill-opacity=".7"/><g class="" style="--d:0ms"><circle cx="50" cy="30" r="27" fill="#ca3500"/><svg x="37.175" y="17.175" width="25.65" height="25.65" viewBox="0 0 24 24" class="ic-l"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></g><text x="50" y="77">Visit</text><path class="track dash" d="M50 88V112"/><g class="drop" style="--d:200ms"><circle cx="50" cy="142" r="15" fill="#ffba00" stroke="#bb4d00" stroke-width="1.5"/><text class="coin" x="50" y="147.55" style="font-size:16.5px">$</text></g><g class="" style="--d:0ms"><circle cx="150" cy="30" r="27" fill="#ca3500"/><svg x="137.175" y="17.175" width="25.65" height="25.65" viewBox="0 0 24 24" class="ic-l"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5c-1.4 0-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/></svg></g><text x="150" y="77">Test</text><path class="track dash" d="M150 88V112"/><text x="100" y="148">+</text><g class="drop" style="--d:850ms"><circle cx="150" cy="142" r="15" fill="#ffba00" stroke="#bb4d00" stroke-width="1.5"/><text class="coin" x="150" y="147.55" style="font-size:16.5px">$</text></g><g class="" style="--d:0ms"><circle cx="250" cy="30" r="27" fill="#ca3500"/><svg x="237.175" y="17.175" width="25.65" height="25.65" viewBox="0 0 24 24" class="ic-l"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></g><text x="250" y="77">Surgery</text><path class="track dash" d="M250 88V112"/><text x="200" y="148">+</text><g class="drop" style="--d:1500ms"><circle cx="250" cy="142" r="15" fill="#ffba00" stroke="#bb4d00" stroke-width="1.5"/><text class="coin" x="250" y="147.55" style="font-size:16.5px">$</text></g></svg><p>More services, more pay.</p></div>
         <div class="vb__card vb__card--new"><h3>Value-based care</h3><svg viewBox="0 0 300 172" role="img" aria-label="Good care leads to a healthy patient, which earns a reward that goes back to the care team."><path class="track dash" d="M72 46H111M189 46H228"/><path class="track" d="M258 116Q150 194 42 116M42 127V116L53 117"/><g class="pop" style="--d:200ms"><circle cx="42" cy="46" r="27" fill="#0c5d67"/><svg x="29.175" y="33.175" width="25.65" height="25.65" viewBox="0 0 24 24" class="ic-l"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></g><g class="pop" style="--d:850ms"><circle cx="150" cy="46" r="36" fill="#007a55"/><svg x="132.9" y="28.900000000000002" width="34.199999999999996" height="34.199999999999996" viewBox="0 0 24 24" class="ic-l"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></g><g class="pop" style="--d:1500ms"><circle cx="258" cy="46" r="27" fill="#ffba00" stroke="#bb4d00" stroke-width="1.5"/><text class="coin" x="258" y="55.99" style="font-size:29.700000000000003px">$</text></g><text x="42" y="103">Good care</text><text x="150" y="103">Healthy patient</text><text x="258" y="103">Reward</text></svg><p>Healthier patients, better pay.</p></div>
       </div>
-      <p class="vb__more"><a class="link" href="/value-based-care">Follow one patient through value-based care</a></p>
+      <div class="vb__more">
+        <button class="story-card" type="button" data-story-open="vbc-film" aria-haspopup="dialog">
+          <span class="story-card__pic"><img src="/vbc/poster.webp" alt="" width="1600" height="900" loading="lazy"><span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor"/></svg></span></span>
+          <span class="story-card__text"><b>Value-based care, explained</b><small>Watch the 2:30 film. One patient shows how the whole system connects.</small></span>
+        </button>
+        <a class="link" href="/value-based-care">Follow one patient through value-based care</a>
+      </div>
     </div>
   </section>
 
@@ -548,7 +560,7 @@ moments: word-highlight on #principle (the statement section) -->
   </div>
 </footer>
 
-<dialog class="story-dialog" aria-labelledby="story-h">
+<dialog class="story-dialog" id="care-gap-film" aria-labelledby="story-h">
   <div class="story-dialog__head"><h2 id="story-h">How John's care gap gets closed</h2><button class="story-dialog__close" type="button" data-story-close aria-label="Close the video"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
   <div class="story__player">
           <video src="/site/video/care-gap-story.mp4" poster="/site/video/poster.webp" width="1920" height="1080" preload="none" playsinline aria-label="How John's care gap gets closed"></video>
@@ -556,6 +568,16 @@ moments: word-highlight on #principle (the statement section) -->
         </div>
   <p class="story-dialog__note">John's story uses an eye exam. In the guided demo, you review his kidney tests.</p>
   <details class="story__script"><summary>Read the transcript</summary><div><p>This is John. He is 58, and he has diabetes. His doctor wants to keep him healthy, not just treat him when he feels sick. And his health plan wants to know: is he getting the right care?</p><p>Often, healthcare is paid for each service: each visit, each test. Value-based care also asks: did John get the right care, and did it help? Quality counts, not just quantity.</p><p>To find out, claims, health records, lab results and other data flow into one place. There, the plan checks them against HEDIS, a standard set of quality measures. Think of it as a report card for healthcare.</p><p>John qualifies for the diabetic eye exam measure, but the system finds no record of an exam. That is an open care gap. It doesn't mean he missed the exam. It means no one can confirm it yet.</p><p>The gap goes to John's care team. If he still needs the exam, they help him book it. But John remembers seeing an eye doctor this spring. So the proof may be somewhere in his records, and searching by hand takes time.</p><p>With QualityLens, the team submits his chart, and AI reads the documents. It finds the eye exam report, and highlights the result, the date, the doctor and the page. But the AI doesn't decide. It only shows the evidence.</p><p>A clinician checks it against the HEDIS rules. If it falls short, the gap stays open. This time it meets the rules, so the clinician accepts it.</p><p>The result goes to the health plan as data: a claim code or a verified record. Then the plan checks the measure again. John's care gap is closed, without repeating the exam.</p><p>The goal was never a green dashboard. It was the right care, clearly recorded. John gets the care he needs. His doctor can spend less time searching. And his health plan can trust the results.</p><p>QualityLens. AI finds the proof. Clinicians make the call.</p></div></details>
+</dialog>
+
+<dialog class="story-dialog" id="vbc-film" aria-labelledby="vbc-film-h">
+  <div class="story-dialog__head"><h2 id="vbc-film-h">Value-based care, explained</h2><button class="story-dialog__close" type="button" data-story-close aria-label="Close the video"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <div class="story__player">
+    <video src="/vbc/understanding-value-based-care.mp4" poster="/vbc/poster.webp" width="1920" height="1080" preload="none" playsinline aria-label="Value-based care, explained"><track kind="captions" src="/vbc/understanding-value-based-care.vtt" srclang="en" label="English" default></video>
+    <button class="btn btn--primary story__play" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor"/></svg>Play video<span>2:30</span></button>
+  </div>
+  <p class="story__cue" hidden></p>
+  <p class="story-dialog__note">John is 67 in this example, and 58 in the care gap story. <a href="/value-based-care#video-h">Read the transcript</a></p>
 </dialog>
 
 <nav class="actionbar" aria-label="Quick actions">

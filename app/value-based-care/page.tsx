@@ -1,8 +1,9 @@
 import { Flow, FlowToggle } from "@/components/qualitylens/flow";
 import { Ecosystem, Journey, RateExplorer, StarScale } from "@/components/qualitylens/vbc";
 import { STARS_FLOW, USUAL_FLOW, VALUE_FLOW } from "@/lib/flow-motion";
+import { VideoPlayer } from "@/components/qualitylens/video-player";
 import { cn } from "@/lib/utils";
-import { GLOSSARY } from "@/lib/vbc";
+import { GLOSSARY, TRANSCRIPT } from "@/lib/vbc";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -233,6 +234,27 @@ export default function ValueBasedCarePage() {
       </header>
 
       <div className="mx-auto w-full max-w-6xl space-y-24 px-4 py-16 md:space-y-36 md:py-24">
+        <section aria-labelledby="video-h" className="mx-auto max-w-5xl">
+          <h2 id="video-h" className="mb-6 text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+            Watch how it all connects
+          </h2>
+          <VideoPlayer src="/vbc/understanding-value-based-care.mp4" poster="/vbc/poster.webp" captions="/vbc/understanding-value-based-care.vtt" title="Video: Understanding Value-Based Care" seconds={150} />
+          <details className="group mt-3">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium [&::-webkit-details-marker]:hidden">
+              Read the transcript
+              <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+            </summary>
+            <div className="max-w-prose space-y-3 pt-2 text-lg">
+              {TRANSCRIPT.map(({ title, text }) => (
+                <div key={title}>
+                  <h3 className="font-semibold">{title}</h3>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+
         <Part index={0} lede="It is a way of paying for healthcare based on quality and results, instead of the number of services provided.">
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <Model
