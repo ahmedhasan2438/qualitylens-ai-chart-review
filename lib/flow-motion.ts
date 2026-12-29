@@ -53,14 +53,6 @@ export function flowKeyframes({ start, end, from, to, easing = EASE_OUT, leaves,
   ];
 }
 
-const draw = (part: string, start: number, end: number): FlowTrack => ({
-  part,
-  start,
-  end,
-  from: { strokeDashoffset: "1", opacity: 1 },
-  to: { strokeDashoffset: "0" },
-  easing: EASE_IN_OUT,
-});
 const pop = (part: string, start: number): FlowTrack => ({
   part,
   start,
@@ -98,19 +90,24 @@ export const VALUE_FLOW: FlowTrack[] = [
   { part: "back-y", start: 0.54, end: 0.67, from: { transform: "translateY(0px)" }, to: { transform: "translateY(39px)" }, easing: QUAD_OUT, then: { end: 0.8, easing: QUAD_IN } },
 ];
 
-export const SAVINGS_FLOW: FlowTrack[] = [
-  draw("cost", 0.04, 0.2),
-  pop("gap", 0.2),
-  draw("quality", 0.32, 0.48),
-  pop("check", 0.48),
-  { ...travel("to-team", 0.62, 0.76, "translateX(-64px)"), from: { transform: "translateX(0px)", opacity: 1 } },
-  { ...travel("to-payer", 0.62, 0.76, "translateX(64px)"), from: { transform: "translateX(0px)", opacity: 1 } },
-  pop("team-coin", 0.76),
-  pop("payer-coin", 0.76),
+/** --to is set on each connector: 100% runs forward, -100% runs back, so one timeline fits any screen width. */
+const along = (part: string, start: number): FlowTrack => ({
+  ...travel(part, start, start + 0.13, "translateX(var(--to))"),
+  from: { transform: "translateX(0%)", opacity: 1 },
+});
+
+/** Money goes down the line, care reaches the member, then information comes back up. */
+export const ECOSYSTEM_FLOW: FlowTrack[] = [
+  along("money-1", 0.03),
+  along("money-2", 0.17),
+  along("care", 0.31),
+  along("info-3", 0.49),
+  along("info-2", 0.63),
+  along("info-1", 0.77),
 ];
 
-/** The payer's four steps light up in order. */
-export const PAYER_FLOW: FlowTrack[] = [
+/** HEDIS results feed the Star Ratings, one step at a time. */
+export const STARS_FLOW: FlowTrack[] = [
   pop("step-1", 0.03),
   pop("step-2", 0.25),
   pop("step-3", 0.47),

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { flowKeyframes, PAYER_FLOW, SAVINGS_FLOW, USUAL_FLOW, VALUE_FLOW } from "./flow-motion";
+import { ECOSYSTEM_FLOW, flowKeyframes, STARS_FLOW, USUAL_FLOW, VALUE_FLOW } from "./flow-motion";
 
 describe("flow timelines", () => {
   it("keeps every track in order within one loop", () => {
-    for (const track of [...USUAL_FLOW, ...VALUE_FLOW, ...SAVINGS_FLOW, ...PAYER_FLOW]) {
+    for (const track of [...USUAL_FLOW, ...VALUE_FLOW, ...ECOSYSTEM_FLOW, ...STARS_FLOW]) {
       const offsets = flowKeyframes(track).map((k) => k.offset as number);
       expect(offsets, track.part).toEqual([...offsets].sort((a, b) => a - b));
       expect(offsets.at(-1)).toBe(1);
